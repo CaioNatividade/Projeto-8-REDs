@@ -1,0 +1,18 @@
+# Contexto e materiais locais; os originais do Moodle ficam fora do repositório.
+/CONTEXTO-LOCAL.md
+/materiais-locais/
+/Materiais da disciplina/
+
+# Credenciais locais (exemplos sem segredos podem ser versionados).
+.env
+.env.*
+!.env.example
+
+# Temporários e arquivos do sistema/editor.
+~$*
+*.tmp
+*.bak
+.DS_Store
+Thumbs.db
+Desktop.ini
+.idea/
