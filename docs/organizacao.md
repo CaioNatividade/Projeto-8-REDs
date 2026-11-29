@@ -40,6 +40,8 @@ Story Points representam esforço e incerteza relativos, estimados pela equipe; 
 
 ## Tarefas iniciais a abrir no GitHub
 
+A estrutura do [checklist da primeira entrega](entregas/marco-1/README.md) e do roteiro do relatório é acompanhada na [issue #2](https://github.com/CaioNatividade/Projeto-8-REDs/issues/2). Marquem os avanços com evidência e mantenham a revisão separada da produção.
+
 Esta lista é uma pauta de organização. A issue da publicação inicial já existe; criem as demais com o modelo **Tarefa da equipe** e substituam a coluna de vínculo pelos links reais. Definam responsáveis e revisores com o grupo.
 
 | Tarefa | Critério de conclusão | Evidência esperada | Issue |
