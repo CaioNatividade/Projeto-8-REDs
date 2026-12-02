@@ -4,9 +4,9 @@ Projeto da disciplina **Desenvolvimento de Projeto Extensionista**, da UNIVASF, 
 
 **Fase atual: organização da equipe e preparação do Marco 1.** Esta base contém guias e modelos de trabalho. Ainda não há aplicação, stack aprovada, arquitetura ou protótipo concluídos.
 
-[Repositório no GitHub](https://github.com/CaioNatividade/Projeto-8-REDs) · [Marco 1](https://github.com/CaioNatividade/Projeto-8-REDs/milestone/1) · [Publicação e revisão — issue #1](https://github.com/CaioNatividade/Projeto-8-REDs/issues/1)
+[Repositório no GitHub](https://github.com/CaioNatividade/Projeto-8-REDs) · [Quadro Kanban (Project #1)](https://github.com/users/CaioNatividade/projects/1) · [Marco 1](https://github.com/CaioNatividade/Projeto-8-REDs/milestone/1) · [Publicação e revisão — issue #1](https://github.com/CaioNatividade/Projeto-8-REDs/issues/1)
 
-O repositório é **privado**, na conta CaioNatividade. O acesso dos colegas e de Alexandre depende da confirmação das contas e dos convites.
+O repositório é **privado**, na conta CaioNatividade. `@CaioNatividade`, `@afaerla` e `@pedro-olavo` já têm acesso ativo; `@isa-csilva` está com convite enviado (pendente de aceite) e o acesso do professor Alexandre ainda precisa ser confirmado.
 
 ## Para quem está chegando
 
@@ -27,19 +27,20 @@ O **Marco 1** reúne quatro frentes: backlog e sprints com Story Points; reposit
 
 ## Situação verificável
 
-| Item                                            | Situação em 28/11/2026                           |
+| Item                                            | Situação em 01/12/2026                           |
 | ----------------------------------------------- | ------------------------------------------------ |
 | Estrutura, guias e modelos | Publicados; revisão da equipe pendente |
-| Repositório remoto e branches | Criados na conta CaioNatividade, com main e develop; acesso dos demais pendente |
-| Quadro compartilhado, tarefas e responsáveis | Issue #1 de organização criada; quadro e outras tarefas pendentes |
-| Backlog estimado, ADR, diagrama e protótipo     | A produzir e revisar nas respectivas tarefas     |
-| Relatório e envio do Marco 1                    | Pendentes                                        |
+| Repositório remoto e branches | Criados em CaioNatividade (`main` e `develop`); `@CaioNatividade`, `@afaerla` e `@pedro-olavo` ativos; convite enviado para `@isa-csilva`; acesso de Alexandre pendente |
+| Quadro compartilhado, tarefas e responsáveis | [Quadro Kanban (Project #1)](https://github.com/users/CaioNatividade/projects/1) criado e vinculado; 20 issues abertas (`#1`, `#2` e `#4`–`#21`); divisão do Marco 1 alinhada em 01/12 |
+| Backlog estimado e sprints | Proposta em [docs/backlog/](docs/backlog/README.md) e [sprints.md](docs/backlog/sprints.md) (PR da issue `#4` em revisão) |
+| ADR, diagrama e protótipo | Stack preliminar escolhida (React + Node.js/TypeScript + Prisma + PostgreSQL); ADR (`#5`) e wireframes (`#6`) em produção |
+| Relatório e envio do Marco 1 | Roteiro pronto; consolidação (`#7`) e confirmação de canal com Alexandre (`#8`) pendentes |
 
-Ao criar o quadro e avançar nas tarefas, atualizem esta tabela e acrescentem seus links na [organização](docs/organizacao.md). Guias publicados não significam que o quadro, as revisões ou a entrega já aconteceram.
+Ao avançar nas tarefas, atualizem esta tabela e acrescentem seus links na [organização](docs/organizacao.md). Guias e propostas publicados não significam que as revisões ou a entrega já aconteceram.
 
 ## Equipe e registro de contribuição
 
-Caio Juan da Natividade Santos, Isabelly Costa Silva, Pedro Olavo Negreiro Rodrigues e Rafaela da Silva Lima. As contas GitHub e a distribuição das tarefas ainda precisam ser confirmadas pela equipe.
+Caio Juan da Natividade Santos (`@CaioNatividade`), Isabelly Costa Silva (`@isa-csilva`), Pedro Olavo Negreiro Rodrigues (`@pedro-olavo`) e Rafaela da Silva Lima (`@afaerla`). Veja a distribuição atual das tarefas em [docs/organizacao.md](docs/organizacao.md).
 
 Cada mudança deve explicar **o que foi feito, por que foi feito, quem contribuiu e como conferir o resultado**. Issues registram tarefas e decisões; pull requests (PRs) registram mudanças e revisão; documentos e versões de protótipos guardam os resultados. A participação é demonstrada por trabalho relevante e evidências, sem usar contagem de commits como medida isolada.
 

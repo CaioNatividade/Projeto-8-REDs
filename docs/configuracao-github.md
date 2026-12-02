@@ -1,6 +1,6 @@
 # Configuração do GitHub
 
-**Situação em 28/11/2026:** [repositório privado publicado](https://github.com/CaioNatividade/Projeto-8-REDs) na conta CaioNatividade, com main, develop, milestone Marco 1 e [issue #1](https://github.com/CaioNatividade/Projeto-8-REDs/issues/1). Caio autorizou a criação e publicação; acessos da equipe, quadro e revisão humana continuam pendentes.
+**Situação em 01/12/2026:** [repositório privado publicado](https://github.com/CaioNatividade/Projeto-8-REDs) na conta `@CaioNatividade`, com `main`, `develop`, milestone Marco 1, [Quadro Kanban (Project #1)](https://github.com/users/CaioNatividade/projects/1) e 20 issues abertas (`#1`, `#2`, `#4`–`#21`). `@CaioNatividade`, `@afaerla` e `@pedro-olavo` já estão ativos no repositório; `@isa-csilva` está com convite enviado (pendente de aceite). Acesso do orientador, permissões do quadro, regras de proteção e revisão humana continuam pendentes.
 
 ## Publicação inicial
 
@@ -34,12 +34,12 @@ Não exijam uma verificação automática que ainda não existe. Quando a stack 
 
 - [ ] Habilitar Issues e conferir os modelos de tarefa e sugestão.
 - [x] Criar o milestone [Marco 1](https://github.com/CaioNatividade/Projeto-8-REDs/milestone/1), com prazo de **02/12/2026 às 18h55, horário de Brasília**, registrado também na descrição.
-- [ ] Criar o GitHub Project e vinculá-lo ao repositório.
+- [x] Criar o GitHub Project e vinculá-lo ao repositório ([Project #1](https://github.com/users/CaioNatividade/projects/1)).
 - [ ] Dar à equipe permissão de edição no quadro e testar a visualização por Alexandre.
-- [ ] Criar o campo Status: Backlog, A fazer, Em andamento, Em revisão e Concluído.
-- [ ] Usar Assignees e Milestone das issues; acrescentar Revisor (texto com @conta), Sprint (iteração ou texto), Story Points (número) e Prazo (data).
+- [x] Criar o campo Status: Backlog, A fazer, Em andamento, Em revisão e Concluído.
+- [x] Usar Assignees e Milestone das issues; acrescentar Revisor (texto com @conta), Sprint (iteração ou texto), Story Points (número) e Prazo (data).
 - [ ] Criar as três visões descritas na [organização](organizacao.md).
-- [ ] Publicar as tarefas iniciais daquela página, vinculá-las ao milestone e adicioná-las ao quadro.
+- [x] Publicar as tarefas iniciais daquela página, vinculá-las ao milestone e adicioná-las ao quadro.
 - [ ] Combinar quem atualiza os campos. Automatizações devem respeitar que uma issue pode ser integrada em `develop` e só depois chegar a `main`.
 
 Etiquetas opcionais: `organizacao`, `documentacao`, `backlog`, `arquitetura`, `prototipo` e `bloqueio`. Criem-nas antes de aplicar; os modelos não pressupõem etiquetas existentes.

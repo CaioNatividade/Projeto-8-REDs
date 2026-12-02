@@ -1,6 +1,6 @@
 # Marco 1 · Checklist da primeira entrega
 
-**Atualizado em 28/11/2026.** Organização documental publicada; backlog, arquitetura, protótipo e relatório ainda precisam ser produzidos e revisados. A estrutura deste checklist é acompanhada na [issue #2](https://github.com/CaioNatividade/Projeto-8-REDs/issues/2); a publicação e os acessos, na [issue #1](https://github.com/CaioNatividade/Projeto-8-REDs/issues/1).
+**Atualizado em 01/12/2026.** Organização documental, quadro Kanban e proposta de backlog publicados (revisão da equipe em andamento no PR da issue `#4`); stack preliminar definida (React + Node.js/TypeScript + Prisma + PostgreSQL); ADR, wireframes e relatório em produção. A estrutura deste checklist é acompanhada na [issue #2](https://github.com/CaioNatividade/Projeto-8-REDs/issues/2); a publicação e os acessos, na [issue #1](https://github.com/CaioNatividade/Projeto-8-REDs/issues/1).
 
 **Prazo registrado:** 02/12/2026 às 18h55, com discussão às 19h, horário de Brasília. A atividade consultada recebe **um anexo de até 10 MB**. O canal aplicável ao grupo precisa ser confirmado com Alexandre, pois a atividade visível está associada ao nome de outro professor. Consultem as [fontes e a ressalva de envio](../../referencias.md).
 
@@ -18,11 +18,11 @@ As quatro frentes abaixo vêm da disciplina. Os passos de organização, revisã
 
 | Frente | Evidência ou local de trabalho | Situação |
 | --- | --- | --- |
-| Kanban e backlog | Quadro e issues a vincular na [organização](../../organizacao.md) | A produzir |
-| Repositório e GitFlow | [Repositório](https://github.com/CaioNatividade/Projeto-8-REDs), [configuração](../../configuracao-github.md) e [issue #1](https://github.com/CaioNatividade/Projeto-8-REDs/issues/1) | Base publicada; acessos, revisão e demonstração do fluxo pendentes |
-| Arquitetura e ADR | [Índice de arquitetura](../../arquitetura/README.md) | A produzir |
-| Wireframes | [Índice do protótipo](../../prototipo/README.md) | A produzir |
-| Relatório e apresentação | [Roteiro do relatório](roteiro-relatorio.md) e [acompanhamento](../../acompanhamento.md) | Estrutura proposta; conteúdo a produzir |
+| Kanban e backlog | [Quadro Kanban (Project #1)](https://github.com/users/CaioNatividade/projects/1), [docs/backlog/](../../backlog/README.md) e [issue #4](https://github.com/CaioNatividade/Projeto-8-REDs/issues/4) | Proposta publicada em PR; revisão de `@afaerla` e validação da equipe pendentes |
+| Repositório e GitFlow | [Repositório](https://github.com/CaioNatividade/Projeto-8-REDs), [configuração](../../configuracao-github.md) e [issue #1](https://github.com/CaioNatividade/Projeto-8-REDs/issues/1) | Base publicada; `@CaioNatividade`, `@afaerla` e `@pedro-olavo` ativos; convite pendente para `@isa-csilva`; acesso de Alexandre e revisão em PR pendentes |
+| Arquitetura e ADR | [Índice de arquitetura](../../arquitetura/README.md) e [issue #5](https://github.com/CaioNatividade/Projeto-8-REDs/issues/5) | Stack preliminar definida; ADR e diagrama em produção (`@pedro-olavo` e `@CaioNatividade`) |
+| Wireframes | [Índice do protótipo](../../prototipo/README.md) e [issue #6](https://github.com/CaioNatividade/Projeto-8-REDs/issues/6) | Em produção (`@afaerla`; revisão `@pedro-olavo` / `@CaioNatividade`) |
+| Relatório e apresentação | [Roteiro do relatório](roteiro-relatorio.md), [issue #7](https://github.com/CaioNatividade/Projeto-8-REDs/issues/7) e [issue #8](https://github.com/CaioNatividade/Projeto-8-REDs/issues/8) | Estrutura pronta; consolidação (`@afaerla`) e canal de envio (`@CaioNatividade`) pendentes |
 | Envio | Registro no fim deste checklist | Não enviado |
 
 Responsáveis e revisores das frentes serão combinados nas [tarefas iniciais](../../organizacao.md). Até essa definição, permanecem **a definir**; não atribuam trabalho ou aprovação aos colegas antecipadamente.
@@ -31,18 +31,18 @@ Responsáveis e revisores das frentes serão combinados nas [tarefas iniciais](.
 
 - [x] Referências da disciplina e identificação correta do Projeto 8 registradas em [Referências](../../referencias.md).
 - [ ] Confirmar com Alexandre canal de envio, formato e orientações aplicáveis ao grupo; registrar a resposta.
-- [ ] Confirmar as contas GitHub dos colegas e de Alexandre.
-- [ ] Combinar responsáveis, revisores e prazos das frentes e registrar nas issues.
-- [ ] Abrir as tarefas ainda pendentes e vinculá-las ao [milestone Marco 1](https://github.com/CaioNatividade/Projeto-8-REDs/milestone/1).
+- [ ] Confirmar as contas GitHub dos colegas e de Alexandre (contas da equipe confirmadas: `@CaioNatividade`, `@afaerla`, `@pedro-olavo`, `@isa-csilva`; falta conta/acesso de Alexandre).
+- [ ] Combinar responsáveis, revisores e prazos das frentes e registrar nas issues (divisão inicial de Caio, Rafaela e Pedro Olavo registrada em 01/12; falta confirmar participação de Isabelly).
+- [x] Abrir as tarefas ainda pendentes e vinculá-las ao [milestone Marco 1](https://github.com/CaioNatividade/Projeto-8-REDs/milestone/1) (`#4` a `#8`).
 
 ## 2. Quadro Kanban, backlog e sprints
 
-- [ ] Criar o quadro compartilhado com Backlog, A fazer, Em andamento, Em revisão e Concluído; vincular na organização.
-- [ ] Mapear US01 e US02 e as demais necessidades do PRD e dos cenários, indicando a origem e distinguindo propostas da equipe.
-- [ ] Registrar histórias e tarefas com critérios de aceite ou conclusão verificáveis.
-- [ ] Priorizar o backlog com a equipe e justificar o recorte inicial.
-- [ ] Distribuir as histórias em sprints e registrar os períodos combinados.
-- [ ] Estimar Story Points com a equipe e registrar as estimativas nas tarefas.
+- [x] Criar o quadro compartilhado com Backlog, A fazer, Em andamento, Em revisão e Concluído; vincular na organização ([Project #1](https://github.com/users/CaioNatividade/projects/1)).
+- [x] Mapear US01 e US02 e as demais necessidades do PRD e dos cenários, indicando a origem e distinguindo propostas da equipe ([docs/backlog/README.md](../../backlog/README.md)).
+- [x] Registrar histórias e tarefas com critérios de aceite ou conclusão verificáveis (issues `#4` a `#21`).
+- [ ] Priorizar o backlog com a equipe e justificar o recorte inicial (proposta registrada; validação coletiva pendente).
+- [ ] Distribuir as histórias em sprints e registrar os períodos combinados (proposta em [sprints.md](../../backlog/sprints.md); validação coletiva pendente).
+- [ ] Estimar Story Points com a equipe e registrar as estimativas nas tarefas (proposta registrada; validação coletiva pendente).
 - [ ] Conferir responsáveis, revisores, marco e situação real dos cartões.
 - [ ] Revisar o backlog com outro integrante e guardar o link do quadro e a evidência da revisão.
 
