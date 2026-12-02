@@ -1,0 +1,30 @@
+%%{init: {'theme': 'default'}}%%
+C4Container
+    title Diagrama C4 (Contêineres) - Repositório Municipal de REDs (BNCC)
+
+    Person(docente, "Docente", "Busca por BNCC, submete e avalia REDs.")
+    Person(curador, "Curador Pedagógico", "Analisa pendências e concede o selo.")
+    Person(moderador, "Moderador", "Modera spam, anexos e links quebrados.")
+
+    System_Boundary(reds, "Repositório Municipal de REDs") {
+        Container(web, "Aplicação Web", "React + TypeScript", "Interface responsiva de busca, submissão e curadoria.")
+        Container(api, "API REST", "NestJS + TypeScript", "Regras de negócio, autenticação, busca BNCC e curadoria.")
+        ContainerDb(db, "Banco de Dados", "PostgreSQL", "Usuários, metadados de REDs, BNCC, avaliações e curadoria.")
+        Container(storage, "Storage de Arquivos", "Object Storage (S3/R2)", "Anexos enviados (PDFs, mídias e sequências didáticas).")
+    }
+
+    Rel(docente, web, "Usa", "HTTPS")
+    Rel(curador, web, "Analisa", "HTTPS")
+    Rel(moderador, web, "Modera", "HTTPS")
+    Rel(web, api, "Consome API", "HTTPS / JSON")
+    Rel(api, db, "Lê/grava dados", "Prisma / SQL")
+    Rel(api, storage, "Salva/lê anexos", "S3 API")
+
+    UpdateRelStyle(docente, web, $offsetX="-30", $offsetY="-35")
+    UpdateRelStyle(curador, web, $offsetX="-25", $offsetY="-35")
+    UpdateRelStyle(moderador, web, $offsetX="30", $offsetY="-45")
+    UpdateRelStyle(web, api, $offsetX="-20", $offsetY="-35")
+    UpdateRelStyle(api, db, $offsetX="-20", $offsetY="-35")
+    UpdateRelStyle(api, storage, $offsetX="15", $offsetY="10")
+
+    UpdateLayoutConfig($c4ShapeInRow="3", $c4BoundaryInRow="1")
