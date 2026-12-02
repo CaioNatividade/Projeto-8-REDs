@@ -1,12 +1,12 @@
 # Protótipo e wireframes
 
-**Situação em 02/12/2026:** wireframes de baixa/média fidelidade (`v2`) concluídos no Figma por `@afaerla` na [issue #6](https://github.com/CaioNatividade/Projeto-8-REDs/issues/6), cobrindo 18 telas (9 desktop e 9 mobile responsivo em 390 px) com setas visuais de navegação e as 5 personas oficiais do Projeto 8. Revisão em PR por `@pedro-olavo` e `@CaioNatividade`.
+**Situação em 02/12/2026:** wireframes de baixa/média fidelidade (`v2`) concluídos no Figma por `@afaerla` na [issue #6](https://github.com/CaioNatividade/Projeto-8-REDs/issues/6), cobrindo 18 telas (9 desktop e 9 mobile responsivo em 390 px) com setas visuais de navegação e as 5 personas oficiais do Projeto 8. Aprovado e integrado em `develop` no [PR #25](https://github.com/CaioNatividade/Projeto-8-REDs/pull/25) por `@CaioNatividade`.
 
 ## Acesso ao protótipo
 
 | Artefato ou fluxo | Issue | Versão e link | Quem fez o quê | Revisão |
 | --- | --- | --- | --- | --- |
-| Wireframes e fluxos do Marco 1 (`D1`–`D9` e `M1`–`M9`) | [#6](https://github.com/CaioNatividade/Projeto-8-REDs/issues/6) | `v2 (02/12/2026)` · [Abrir no Figma (visualização pública)](https://www.figma.com/design/IusaNKvJM3lputvuiM0oOz/reds-wireframes?node-id=0-1&t=z1qr1x93oTKmx7VT-1) *(página final com fluxos completos)* | `@afaerla` (produção dos wireframes e fluxos) | Em revisão (`@pedro-olavo` e `@CaioNatividade`) |
+| Wireframes e fluxos do Marco 1 (`D1`–`D9` e `M1`–`M9`) | [#6](https://github.com/CaioNatividade/Projeto-8-REDs/issues/6) | `v2 (02/12/2026)` · [Abrir no Figma (visualização pública)](https://www.figma.com/design/IusaNKvJM3lputvuiM0oOz/reds-wireframes?node-id=0-1&t=z1qr1x93oTKmx7VT-1) *(página final com fluxos completos)* | `@afaerla` (produção dos wireframes e fluxos) | Aprovado por `@CaioNatividade` ([PR #25](https://github.com/CaioNatividade/Projeto-8-REDs/pull/25)) |
 
 ## Mapeamento de personas, histórias e telas
 

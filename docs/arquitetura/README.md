@@ -1,6 +1,6 @@
 # Arquitetura e decisões tecnológicas
 
-**Situação em 02/12/2026:** proposta inicial da stack (**React + NestJS + TypeScript + Prisma + PostgreSQL + Object Storage**) registrada no ADR 001; diagrama C4 de Contêineres produzido por `@pedro-olavo` (em integração via PR na [issue #5](https://github.com/CaioNatividade/Projeto-8-REDs/issues/5)). Revisão humana da equipe pendente.
+**Situação em 02/12/2026:** stack (**React + NestJS + TypeScript + Prisma + PostgreSQL + Object Storage**) aprovada no ADR 001 ([PR #23](https://github.com/CaioNatividade/Projeto-8-REDs/pull/23)) e Diagrama C4 de Contêineres integrado ([PR #24](https://github.com/CaioNatividade/Projeto-8-REDs/pull/24)), com revisão cruzada entre `@CaioNatividade` e `@pedro-olavo`.
 
 Quando a equipe evoluir esta frente:
 
@@ -11,8 +11,8 @@ Quando a equipe evoluir esta frente:
 
 | Artefato | Issue | Autoria | Revisão | Situação |
 | --- | --- | --- | --- | --- |
-| [ADR 001 — Escolha da stack](adr-001-escolha-stack.md) | [#5](https://github.com/CaioNatividade/Projeto-8-REDs/issues/5) | `@CaioNatividade` e `@pedro-olavo` (redação assistida por IA) | Pendente | Proposta em PR |
-| Diagrama C4 de Contêineres (`diagrama-c4-containers.mmd` / `.jpeg`) | [#5](https://github.com/CaioNatividade/Projeto-8-REDs/issues/5) | `@pedro-olavo` (revisão visual por `@CaioNatividade`) | Em integração | Pronto para PR do autor |
+| [ADR 001 — Escolha da stack](adr-001-escolha-stack.md) | [#5](https://github.com/CaioNatividade/Projeto-8-REDs/issues/5) | `@CaioNatividade` e `@pedro-olavo` (redação assistida por IA) | Aprovado por `@pedro-olavo` ([PR #23](https://github.com/CaioNatividade/Projeto-8-REDs/pull/23)) | Aceita e integrada |
+| [Diagrama C4 de Contêineres](diagrama-c4-containers.mmd) ([imagem](diagrama-c4-containers.jpeg)) | [#5](https://github.com/CaioNatividade/Projeto-8-REDs/issues/5) | `@pedro-olavo` | Aprovado por `@CaioNatividade` ([PR #24](https://github.com/CaioNatividade/Projeto-8-REDs/pull/24)) | Integrado |
 
 Convenção sugerida: decisões numeradas como `adr-001-escolha-stack.md`; diagrama com nome descritivo, fonte editável e visualização acessível. Não preencham uma escolha tecnológica apenas para completar o modelo.
 

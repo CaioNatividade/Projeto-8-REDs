@@ -1,6 +1,6 @@
 # Marco 1 · Checklist da primeira entrega
 
-**Atualizado em 01/12/2026.** Organização documental, quadro Kanban e proposta de backlog publicados (revisão da equipe em andamento no PR da issue `#4`); stack preliminar definida (React + Node.js/TypeScript + Prisma + PostgreSQL); ADR, wireframes e relatório em produção. A estrutura deste checklist é acompanhada na [issue #2](https://github.com/CaioNatividade/Projeto-8-REDs/issues/2); a publicação e os acessos, na [issue #1](https://github.com/CaioNatividade/Projeto-8-REDs/issues/1).
+**Atualizado em 02/12/2026.** Todas as quatro frentes técnicas do Marco 1 (Backlog/Kanban `#22`, ADR 001 `#23`, Diagrama C4 `#24` e Wireframes `#25`) foram produzidas, revisadas por outro integrante e integradas em `develop`. O relatório consolidado (`relatorio-marco-1.md` e `relatorio-marco-1-v1.pdf`, 4,93 MB) está preparado na branch `release/marco-1`. Envio oficial e confirmação do canal/acesso com o Prof. Alexandre permanecem pendentes.
 
 **Prazo registrado:** 02/12/2026 às 18h55, com discussão às 19h, horário de Brasília. A atividade consultada recebe **um anexo de até 10 MB**. O canal aplicável ao grupo precisa ser confirmado com Alexandre, pois a atividade visível está associada ao nome de outro professor. Consultem as [fontes e a ressalva de envio](../../referencias.md).
 
@@ -18,12 +18,12 @@ As quatro frentes abaixo vêm da disciplina. Os passos de organização, revisã
 
 | Frente | Evidência ou local de trabalho | Situação |
 | --- | --- | --- |
-| Kanban e backlog | [Quadro Kanban (Project #1)](https://github.com/users/CaioNatividade/projects/1), [docs/backlog/](../../backlog/README.md) e [issue #4](https://github.com/CaioNatividade/Projeto-8-REDs/issues/4) | Proposta publicada em PR; revisão de `@afaerla` e validação da equipe pendentes |
-| Repositório e GitFlow | [Repositório](https://github.com/CaioNatividade/Projeto-8-REDs), [configuração](../../configuracao-github.md) e [issue #1](https://github.com/CaioNatividade/Projeto-8-REDs/issues/1) | Base publicada; `@CaioNatividade`, `@afaerla` e `@pedro-olavo` ativos; convite pendente para `@isa-csilva`; acesso de Alexandre e revisão em PR pendentes |
-| Arquitetura e ADR | [Índice de arquitetura](../../arquitetura/README.md) e [issue #5](https://github.com/CaioNatividade/Projeto-8-REDs/issues/5) | Stack preliminar definida; ADR e diagrama em produção (`@pedro-olavo` e `@CaioNatividade`) |
-| Wireframes | [Índice do protótipo](../../prototipo/README.md) e [issue #6](https://github.com/CaioNatividade/Projeto-8-REDs/issues/6) | Em produção (`@afaerla`; revisão `@pedro-olavo` / `@CaioNatividade`) |
-| Relatório e apresentação | [Roteiro do relatório](roteiro-relatorio.md), [issue #7](https://github.com/CaioNatividade/Projeto-8-REDs/issues/7) e [issue #8](https://github.com/CaioNatividade/Projeto-8-REDs/issues/8) | Estrutura pronta; consolidação (`@afaerla`) e canal de envio (`@CaioNatividade`) pendentes |
-| Envio | Registro no fim deste checklist | Não enviado |
+| Kanban e backlog | [Quadro Kanban (Project #1)](https://github.com/users/CaioNatividade/projects/1), [docs/backlog/](../../backlog/README.md) e [PR #22](https://github.com/CaioNatividade/Projeto-8-REDs/pull/22) | Integrado (aprovado por `@afaerla`; refinamento coletivo na S1) |
+| Repositório e GitFlow | [Repositório](https://github.com/CaioNatividade/Projeto-8-REDs), PRs `#22`, `#23`, `#24` e `#25` | Integrado com 4 colaboradores ativos; acesso de Alexandre pendente |
+| Arquitetura e ADR | [ADR 001](../../arquitetura/adr-001-escolha-stack.md) ([PR #23](https://github.com/CaioNatividade/Projeto-8-REDs/pull/23)) e [Diagrama C4](../../arquitetura/diagrama-c4-containers.mmd) ([PR #24](https://github.com/CaioNatividade/Projeto-8-REDs/pull/24)) | Aprovado e integrado (revisão cruzada `@CaioNatividade` / `@pedro-olavo`) |
+| Wireframes | [docs/prototipo/README.md](../../prototipo/README.md), [Figma público](https://www.figma.com/design/IusaNKvJM3lputvuiM0oOz/reds-wireframes?node-id=0-1&t=z1qr1x93oTKmx7VT-1) e [PR #25](https://github.com/CaioNatividade/Projeto-8-REDs/pull/25) | Aprovado e integrado (`@afaerla`; aprovado por `@CaioNatividade`) |
+| Relatório e apresentação | [relatorio-marco-1.md](relatorio-marco-1.md) e [relatorio-marco-1-v1.pdf](relatorio-marco-1-v1.pdf) (4,93 MB) | Consolidado em `release/marco-1`; apresentação às 19h |
+| Envio | Registro no fim deste checklist | Pronto para envio (canal a confirmar com Alexandre) |
 
 Responsáveis e revisores das frentes serão combinados nas [tarefas iniciais](../../organizacao.md). Até essa definição, permanecem **a definir**; não atribuam trabalho ou aprovação aos colegas antecipadamente.
 
@@ -102,14 +102,14 @@ O [roteiro do relatório](roteiro-relatorio.md) orienta a montagem do anexo; ain
 
 | Campo | Registro |
 | --- | --- |
-| Relatório e versão aprovada | Ainda não produzidos |
-| Issue de consolidação e PR de release | A abrir |
-| Commit/tag da entrega acadêmica | Pendente; o commit de organização não é a entrega final |
-| Responsável pela consolidação | A definir |
-| Revisão do relatório | Pendente |
-| Canal e formato confirmados por Alexandre | Pendentes |
-| Responsável pelo envio | A definir |
-| Data/hora do envio e comprovante | Não enviado |
-| Apresentação e retorno do orientador | Pendentes |
+| Relatório e versão aprovada | `relatorio-marco-1-v1.pdf` (4,93 MB) e `relatorio-marco-1.md` (versão `v1` · 02/12/2026) |
+| Issue de consolidação e PR de release | Issue [#7](https://github.com/CaioNatividade/Projeto-8-REDs/issues/7) · branch `release/marco-1` |
+| Commit/tag da entrega acadêmica | Tag `marco-1-v1` em `main` após integração do PR de release |
+| Responsável pela consolidação | `@CaioNatividade` (com insumos integrados de `@afaerla` e `@pedro-olavo`) |
+| Revisão do relatório | Conferência técnica realizada antes do envio; revisão adicional da equipe pendente |
+| Canal e formato confirmados por Alexandre | Pendentes (prazo de referência: 02/12/2026 às 18h55; limite de 10 MB atendido) |
+| Responsável pelo envio | `@CaioNatividade` |
+| Data/hora do envio e comprovante | Não enviado ainda (atualizar após submissão efetiva) |
+| Apresentação e retorno do orientador | Prevista para 02/12/2026 às 19h |
 
 Quando houver envio, acrescentem o arquivo ou link da versão exata e o comprovante. Em caso de reenvio, preservem o histórico de versões e indiquem qual passou a valer.

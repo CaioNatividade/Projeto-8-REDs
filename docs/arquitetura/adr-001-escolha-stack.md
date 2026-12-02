@@ -1,10 +1,10 @@
 # ADR 001 · Escolha da stack tecnológica do Repositório Municipal de REDs
 
-- **Status:** proposta (aguardando revisão humana da equipe).
+- **Status:** aceita (aprovada por `@pedro-olavo` no [PR #23](https://github.com/CaioNatividade/Projeto-8-REDs/pull/23)).
 - **Data:** 02/12/2026.
 - **Issue de origem:** [#5 — M1-02: Definir stack, ADR e diagrama de arquitetura](https://github.com/CaioNatividade/Projeto-8-REDs/issues/5).
 - **Autores e contribuições:** `@CaioNatividade` (alinhamento do back-end Node.js/TypeScript + Prisma e consolidação do ADR com apoio de IA); `@pedro-olavo` (definição de React no front-end, escolha de NestJS na API e autoria do Diagrama C4 de Contêineres).
-- **Revisor e registro da revisão:** Pendente (revisão a registrar no PR por `@pedro-olavo` / `@afaerla`; validação da camada de banco de dados prevista com `@isa-csilva`).
+- **Revisor e registro da revisão:** `@pedro-olavo` — aprovado no [PR #23](https://github.com/CaioNatividade/Projeto-8-REDs/pull/23) (validação da modelagem detalhada de banco de dados prevista com `@isa-csilva` na `TT01 / #20`).
 
 ## Contexto e objetivo
 
@@ -57,7 +57,7 @@ Adotamos a **Alternativa A**, estruturada em quatro contêineres principais (con
 
 - **Issue de origem:** [#5 — M1-02: Definir stack, ADR e diagrama de arquitetura](https://github.com/CaioNatividade/Projeto-8-REDs/issues/5).
 - **Índice da pasta:** [docs/arquitetura/README.md](README.md).
-- **Diagrama C4 (Contêineres):** `docs/arquitetura/diagrama-c4-containers.mmd` (fonte editável) e `docs/arquitetura/diagrama-c4-containers.png` (exportação visual), preparados por `@pedro-olavo` com revisão de `@CaioNatividade` (a integrar na issue `#5`).
+- **Diagrama C4 (Contêineres):** [diagrama-c4-containers.mmd](diagrama-c4-containers.mmd) (fonte editável) e [diagrama-c4-containers.jpeg](diagrama-c4-containers.jpeg) (exportação visual), preparados por `@pedro-olavo` e aprovados por `@CaioNatividade` no [PR #24](https://github.com/CaioNatividade/Projeto-8-REDs/pull/24).
 - **Tarefas técnicas decorrentes:** [TT01 (#20)](https://github.com/CaioNatividade/Projeto-8-REDs/issues/20) e [TT02 (#21)](https://github.com/CaioNatividade/Projeto-8-REDs/issues/21).
 
 ## Apoio de IA, se utilizado
