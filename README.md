@@ -2,11 +2,11 @@
 
 Projeto da disciplina **Desenvolvimento de Projeto Extensionista**, da UNIVASF, orientado pelo **Prof. Dr. Alexandre Braga Gomes**. A proposta é um repositório municipal para docentes encontrarem, compartilharem e avaliarem Recursos Educacionais Digitais (REDs) alinhados à BNCC, com curadoria pedagógica.
 
-**Fase atual: organização da equipe e preparação do Marco 1.** Esta base contém guias e modelos de trabalho. Ainda não há aplicação, stack aprovada, arquitetura ou protótipo concluídos.
+**Fase atual: Marco 1 consolidado (`marco-1-v1`) — preparação para a Sprint 1 (Marco 2).** Todos os quatro entregáveis de discovery, backlog/Kanban, arquitetura (ADR + Diagrama C4) e wireframes foram produzidos, revisados por colegas em Pull Requests e consolidados no [Relatório do Marco 1](docs/entregas/marco-1/relatorio-marco-1.md) ([PDF](docs/entregas/marco-1/relatorio-marco-1-v1.pdf)).
 
-[Repositório no GitHub](https://github.com/CaioNatividade/Projeto-8-REDs) · [Marco 1](https://github.com/CaioNatividade/Projeto-8-REDs/milestone/1) · [Publicação e revisão — issue #1](https://github.com/CaioNatividade/Projeto-8-REDs/issues/1)
+[Repositório no GitHub](https://github.com/CaioNatividade/Projeto-8-REDs) · [Quadro Kanban (Project #1)](https://github.com/users/CaioNatividade/projects/1) · [Marco 1](https://github.com/CaioNatividade/Projeto-8-REDs/milestone/1) · [Protótipo Figma (público)](https://www.figma.com/design/IusaNKvJM3lputvuiM0oOz/reds-wireframes?node-id=0-1&t=z1qr1x93oTKmx7VT-1)
 
-O repositório é **privado**, na conta CaioNatividade. O acesso dos colegas e de Alexandre depende da confirmação das contas e dos convites.
+O repositório é **privado**, na conta CaioNatividade. Os quatro integrantes (`@CaioNatividade`, `@afaerla`, `@pedro-olavo` e `@isa-csilva`) já são colaboradores ativos; o acesso do professor Alexandre depende apenas da confirmação da conta dele.
 
 ## Para quem está chegando
 
@@ -27,19 +27,20 @@ O **Marco 1** reúne quatro frentes: backlog e sprints com Story Points; reposit
 
 ## Situação verificável
 
-| Item                                            | Situação em 28/11/2026                           |
+| Item                                            | Situação em 02/12/2026                           |
 | ----------------------------------------------- | ------------------------------------------------ |
-| Estrutura, guias e modelos | Publicados; revisão da equipe pendente |
-| Repositório remoto e branches | Criados na conta CaioNatividade, com main e develop; acesso dos demais pendente |
-| Quadro compartilhado, tarefas e responsáveis | Issue #1 de organização criada; quadro e outras tarefas pendentes |
-| Backlog estimado, ADR, diagrama e protótipo     | A produzir e revisar nas respectivas tarefas     |
-| Relatório e envio do Marco 1                    | Pendentes                                        |
+| Estrutura, guias e GitFlow | Publicados e demonstrados em 4 PRs revisados por colegas (`#22`, `#23`, `#24`, `#25`) |
+| Repositório remoto e acessos | `main` e `develop` sincronizadas; os 4 integrantes são colaboradores ativos; acesso de Alexandre pendente |
+| Quadro Kanban, backlog e sprints | [Project #1](https://github.com/users/CaioNatividade/projects/1) com 20 issues, [backlog](docs/backlog/README.md) e [sprints](docs/backlog/sprints.md) integrados ([PR #22](https://github.com/CaioNatividade/Projeto-8-REDs/pull/22)) |
+| Arquitetura, ADR e Diagrama C4 | [ADR 001](docs/arquitetura/adr-001-escolha-stack.md) ([PR #23](https://github.com/CaioNatividade/Projeto-8-REDs/pull/23)) e [Diagrama C4](docs/arquitetura/diagrama-c4-containers.mmd) ([PR #24](https://github.com/CaioNatividade/Projeto-8-REDs/pull/24)) aprovados e integrados |
+| Wireframes (baixa/média fidelidade) | 18 telas (v2) e fluxos no [Figma público](https://www.figma.com/design/IusaNKvJM3lputvuiM0oOz/reds-wireframes?node-id=0-1&t=z1qr1x93oTKmx7VT-1) e em [docs/prototipo/](docs/prototipo/README.md) ([PR #25](https://github.com/CaioNatividade/Projeto-8-REDs/pull/25)) |
+| Relatório e envio do Marco 1 | [Relatório Markdown](docs/entregas/marco-1/relatorio-marco-1.md) e [PDF v1 (4,93 MB)](docs/entregas/marco-1/relatorio-marco-1-v1.pdf) prontos na release `marco-1-v1`; confirmação de canal/envio pendente |
 
-Ao criar o quadro e avançar nas tarefas, atualizem esta tabela e acrescentem seus links na [organização](docs/organizacao.md). Guias publicados não significam que o quadro, as revisões ou a entrega já aconteceram.
+Ao avançar nas tarefas, atualizem esta tabela e acrescentem seus links na [organização](docs/organizacao.md). Guias e propostas publicados não significam que as revisões ou a entrega já aconteceram.
 
 ## Equipe e registro de contribuição
 
-Caio Juan da Natividade Santos, Isabelly Costa Silva, Pedro Olavo Negreiro Rodrigues e Rafaela da Silva Lima. As contas GitHub e a distribuição das tarefas ainda precisam ser confirmadas pela equipe.
+Caio Juan da Natividade Santos (`@CaioNatividade`), Isabelly Costa Silva (`@isa-csilva`), Pedro Olavo Negreiro Rodrigues (`@pedro-olavo`) e Rafaela da Silva Lima (`@afaerla`). Veja a distribuição atual das tarefas em [docs/organizacao.md](docs/organizacao.md).
 
 Cada mudança deve explicar **o que foi feito, por que foi feito, quem contribuiu e como conferir o resultado**. Issues registram tarefas e decisões; pull requests (PRs) registram mudanças e revisão; documentos e versões de protótipos guardam os resultados. A participação é demonstrada por trabalho relevante e evidências, sem usar contagem de commits como medida isolada.
 
