@@ -6,17 +6,17 @@ O quadro do GitHub Projects será o ponto de entrada das tarefas; o repositório
 
 | Recurso | Situação |
 | --- | --- |
-| Repositório GitHub | [CaioNatividade/Projeto-8-REDs](https://github.com/CaioNatividade/Projeto-8-REDs), privado; main e develop publicadas |
-| Quadro GitHub Projects | A criar e vincular aqui |
+| Repositório GitHub | [CaioNatividade/Projeto-8-REDs](https://github.com/CaioNatividade/Projeto-8-REDs), privado; `main` e `develop` publicadas |
+| Quadro GitHub Projects | [Quadro Kanban (Project #1)](https://github.com/users/CaioNatividade/projects/1), vinculado ao repositório |
 | Marco 1 no GitHub (milestone) | [Marco 1](https://github.com/CaioNatividade/Projeto-8-REDs/milestone/1) |
-| Protótipo compartilhado | A criar na tarefa correspondente |
+| Protótipo compartilhado | Em produção na [issue #6](https://github.com/CaioNatividade/Projeto-8-REDs/issues/6) |
 
-| Integrante | Conta GitHub | Responsabilidades e revisões |
+| Integrante | Conta GitHub | Responsabilidades e revisões (alinhamento de 01/12/2026) |
 | --- | --- | --- |
-| Caio Juan da Natividade Santos | [@CaioNatividade](https://github.com/CaioNatividade) | Publicação inicial na issue #1; demais tarefas a combinar |
-| Isabelly Costa Silva | A confirmar | A combinar nas issues |
-| Pedro Olavo Negreiro Rodrigues | A confirmar | A combinar nas issues |
-| Rafaela da Silva Lima | A confirmar | A combinar nas issues |
+| Caio Juan da Natividade Santos | [@CaioNatividade](https://github.com/CaioNatividade) (ativo) | Organização (`#1`, `#2`), Backlog e Kanban (`#4`), back-end no ADR (`#5`), canal de envio (`#8`) e revisão de PRs |
+| Isabelly Costa Silva | [@isa-csilva](https://github.com/isa-csilva) (convite pendente) | Banco de dados nas próximas etapas; tarefas do Marco 1 a confirmar com ela |
+| Pedro Olavo Negreiro Rodrigues | [@pedro-olavo](https://github.com/pedro-olavo) (ativo) | Front-end (React), Arquitetura/ADR e diagrama (`#5`) e revisão dos wireframes (`#6`) |
+| Rafaela da Silva Lima | [@afaerla](https://github.com/afaerla) (ativa) | Wireframes (`#6`), consolidação do relatório (`#7`) e revisão do PR de backlog (`#4`) |
 
 Os nomes vêm da [referência da equipe](referencias.md). Nenhuma tarefa, autoria de artefato ou revisão é atribuída automaticamente por constar nesta tabela.
 
@@ -46,12 +46,12 @@ Esta lista é uma pauta de organização. A issue da publicação inicial já ex
 
 | Tarefa | Critério de conclusão | Evidência esperada | Issue |
 | --- | --- | --- | --- |
-| Publicar a base e configurar os acessos | Repositório, branches, quadro e acesso dos quatro integrantes e de Alexandre conferidos | URL e checklist de configuração com revisão | [#1 — publicação feita; acessos, quadro e revisão pendentes](https://github.com/CaioNatividade/Projeto-8-REDs/issues/1) |
-| Organizar backlog e sprints | Histórias rastreáveis ao documento oficial, distribuídas em sprints e estimadas | Quadro com tarefas e estimativas revisadas | A abrir |
-| Preparar arquitetura e ADR | Stack justificada e diagrama de infraestrutura ou C4 simplificado revisados | ADR e diagrama com fontes editáveis | A abrir |
-| Preparar wireframes | Fluxos baseados nas personas e cenários do Projeto 8, com revisão | Link da versão e exportações selecionadas | A abrir |
-| Consolidar e conferir o Marco 1 | Quatro entregáveis conferidos, autoria/evidências reunidas e arquivo de envio revisado | Índice do marco e versão aprovada do relatório | A abrir |
-| Confirmar canal de envio e apresentar o andamento | Orientação de Alexandre registrada, acessos conferidos e envio comprovado quando realizado | Registro da orientação e comprovante de envio | A abrir |
+| Publicar a base e configurar os acessos | Repositório, branches, quadro e acesso dos quatro integrantes e de Alexandre conferidos | URL e checklist de configuração com revisão | [#1 — publicação feita; convites enviados; acesso de Alexandre e revisão pendentes](https://github.com/CaioNatividade/Projeto-8-REDs/issues/1) |
+| Organizar backlog e sprints | Histórias rastreáveis ao documento oficial, distribuídas em sprints e estimadas | Quadro com tarefas e estimativas revisadas | [#4 — M1-01 (Caio; revisão @afaerla)](https://github.com/CaioNatividade/Projeto-8-REDs/issues/4) |
+| Preparar arquitetura e ADR | Stack justificada e diagrama de infraestrutura ou C4 simplificado revisados | ADR e diagrama com fontes editáveis | [#5 — M1-02 (@pedro-olavo e @CaioNatividade)](https://github.com/CaioNatividade/Projeto-8-REDs/issues/5) |
+| Preparar wireframes | Fluxos baseados nas personas e cenários do Projeto 8, com revisão | Link da versão e exportações selecionadas | [#6 — M1-03 (@afaerla; revisão @pedro-olavo / @CaioNatividade)](https://github.com/CaioNatividade/Projeto-8-REDs/issues/6) |
+| Consolidar e conferir o Marco 1 | Quatro entregáveis conferidos, autoria/evidências reunidas e arquivo de envio revisado | Índice do marco e versão aprovada do relatório | [#7 — M1-04 (@afaerla; revisão @CaioNatividade)](https://github.com/CaioNatividade/Projeto-8-REDs/issues/7) |
+| Confirmar canal de envio e apresentar o andamento | Orientação de Alexandre registrada, acessos conferidos e envio comprovado quando realizado | Registro da orientação e comprovante de envio | [#8 — M1-05 (@CaioNatividade)](https://github.com/CaioNatividade/Projeto-8-REDs/issues/8) |
 
 As tarefas de arquitetura, backlog e protótipo serão executadas nos pedidos e nas issues correspondentes. Este documento organiza o trabalho; não substitui os entregáveis.
 
