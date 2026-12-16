@@ -1,0 +1,157 @@
+@startuml
+title Projeto 8 — Modelo relacional PostgreSQL
+skinparam shadowing false
+skinparam class {
+  BackgroundColor #F4F7FB
+  BorderColor #375477
+  BackgroundColor<<S4>> #EDF7F0
+  BorderColor<<S4>> #49725A
+}
+hide circle
+
+entity usuario {
+  * id : uuid <<PK>>
+  --
+  * nome : text
+  * email : text <<UQ>>
+  * senha_hash : text
+  * perfil : enum
+}
+
+entity recurso {
+  * id : uuid <<PK>>
+  --
+  * autor_id : uuid <<FK>>
+  * licenca_id : uuid <<FK>>
+  * titulo : text
+  * descricao : text
+  * tipo_midia : enum
+  * status_curadoria : enum
+  * bloqueado_moderacao : boolean
+  * criado_em : timestamptz
+  * atualizado_em : timestamptz
+}
+
+entity material_recurso {
+  * recurso_id : uuid <<PK, FK>>
+  --
+  * origem : enum
+  url_externa : text
+  chave_storage : text <<UQ>>
+  tipo_mime : text
+  tamanho_bytes : bigint
+  * status_verificacao : enum
+  verificado_em : timestamptz
+}
+
+entity licenca {
+  * id : uuid <<PK>>
+  --
+  * codigo : text <<UQ>>
+  * nome : text
+  * url : text
+}
+
+entity habilidade_bncc {
+  * id : uuid <<PK>>
+  --
+  * componente_id : uuid <<FK>>
+  * codigo : text <<UQ>>
+  * descricao : text
+}
+
+entity componente_curricular {
+  * id : uuid <<PK>>
+  --
+  * nome : text <<UQ>>
+}
+
+entity ano_escolar {
+  * id : uuid <<PK>>
+  --
+  * etapa : text
+  * rotulo : text
+}
+
+entity habilidade_ano {
+  * habilidade_id : uuid <<PK, FK>>
+  * ano_id : uuid <<PK, FK>>
+}
+
+entity recurso_habilidade {
+  * recurso_id : uuid <<PK, FK>>
+  * habilidade_id : uuid <<PK, FK>>
+}
+
+entity decisao_curadoria {
+  * id : uuid <<PK>>
+  --
+  * recurso_id : uuid <<FK>>
+  * curador_id : uuid <<FK>>
+  * resultado : enum
+  justificativa : text
+  * registrada_em : timestamptz
+}
+
+entity ocorrencia_moderacao {
+  * id : uuid <<PK>>
+  --
+  * recurso_id : uuid <<FK>>
+  * moderador_id : uuid <<FK>>
+  * tipo : enum
+  * acao : text
+  * detalhes : text
+  * registrada_em : timestamptz
+}
+
+entity avaliacao <<S4>> {
+  * recurso_id : uuid <<PK, FK>>
+  * avaliador_id : uuid <<PK, FK>>
+  --
+  * estrelas : smallint
+  comentario : text
+  * registrada_em : timestamptz
+}
+
+entity adaptacao_acessibilidade <<S4>> {
+  * id : uuid <<PK>>
+  --
+  * nome : text <<UQ>>
+}
+
+entity recurso_adaptacao <<S4>> {
+  * recurso_id : uuid <<PK, FK>>
+  * adaptacao_id : uuid <<PK, FK>>
+}
+
+entity evento_download <<S4>> {
+  * id : uuid <<PK>>
+  --
+  * recurso_id : uuid <<FK>>
+  * registrado_em : timestamptz
+}
+
+usuario ||..o{ recurso
+licenca ||..o{ recurso
+recurso ||--o| material_recurso
+recurso ||--o{ recurso_habilidade
+habilidade_bncc ||--o{ recurso_habilidade
+componente_curricular ||..o{ habilidade_bncc
+habilidade_bncc ||--o{ habilidade_ano
+ano_escolar ||--o{ habilidade_ano
+recurso ||..o{ decisao_curadoria
+usuario ||..o{ decisao_curadoria
+recurso ||..o{ ocorrencia_moderacao
+usuario ||..o{ ocorrencia_moderacao
+recurso ||--o{ avaliacao
+usuario ||--o{ avaliacao
+recurso ||--o{ recurso_adaptacao
+adaptacao_acessibilidade ||--o{ recurso_adaptacao
+recurso ||..o{ evento_download
+
+legend bottom
+  PK = chave primária | FK = chave estrangeira | UQ = unicidade
+  Ao lado do campo, ● indica coluna obrigatória.
+  S4 identifica tabelas previstas após o núcleo do Marco 2.
+endlegend
+@enduml

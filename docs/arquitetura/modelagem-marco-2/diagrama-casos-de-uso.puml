@@ -1,0 +1,64 @@
+@startuml
+title Projeto 8 — Diagrama de casos de uso
+top to bottom direction
+skinparam shadowing false
+skinparam nodesep 20
+skinparam ranksep 45
+skinparam usecase {
+  BackgroundColor #F4F7FB
+  BorderColor #375477
+  BackgroundColor<<S4>> #EDF7F0
+  BorderColor<<S4>> #49725A
+}
+
+actor Docente
+actor "Curador pedagógico" as Curador
+actor Moderador
+
+rectangle "Repositório Municipal de REDs" {
+  usecase "Autenticar-se\nTT01" as Login
+  usecase "Submeter RED\nUS02" as Submeter
+  usecase "Informar dados obrigatórios da submissão\nArquivo ou link, licença e ≥ 1 habilidade BNCC" as DadosSubmissao
+  usecase "Buscar REDs por habilidade e filtros\nUS01, US03" as Buscar
+  usecase "Sugerir habilidades ao digitar\nUS01" as Autocompletar
+  usecase "Consultar e acessar RED publicado\nUS04" as Consultar
+  usecase "Analisar submissões pendentes\nUS06" as Analisar
+  usecase "Aprovar RED e conceder selo\nUS07" as Aprovar
+  usecase "Solicitar ajustes ou rejeitar RED\nUS08" as Revisar <<S4>>
+  usecase "Tratar spam e links quebrados\nUS11" as Moderar
+  usecase "Conferir verificação de anexos\nUS11" as Conferir
+  usecase "Avaliar RED e comentar\nUS05" as Avaliar <<S4>>
+  usecase "Filtrar por acessibilidade\nUS09" as Acessibilidade <<S4>>
+  usecase "Acompanhar meus REDs e resultados\nUS10" as Acompanhar <<S4>>
+}
+
+Docente -- Login
+Docente -- Submeter
+Docente -- Buscar
+Docente -- Consultar
+Docente -- Avaliar
+Docente -- Acompanhar
+Curador -- Login
+Curador -- Analisar
+Curador -- Aprovar
+Curador -- Revisar
+Moderador -- Login
+Moderador -- Moderar
+Moderador -- Conferir
+
+Submeter .down.> DadosSubmissao : <<include>>
+Autocompletar .up.> Buscar : <<extend>>
+Acessibilidade .up.> Buscar : <<extend>>
+
+' Empilhar os casos de cada perfil para preservar a leitura.
+Submeter -[hidden]down- Consultar
+Buscar -[hidden]down- Avaliar
+Consultar -[hidden]down- Acompanhar
+Analisar -[hidden]down- Aprovar
+Aprovar -[hidden]down- Revisar
+Moderar -[hidden]down- Conferir
+
+legend bottom
+  S4 identifica casos previstos após o núcleo do Marco 2.
+endlegend
+@enduml

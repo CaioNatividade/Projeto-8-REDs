@@ -1,0 +1,108 @@
+@startuml
+title Projeto 8 — Diagrama de classes do domínio
+skinparam shadowing false
+skinparam class {
+  BackgroundColor #F4F7FB
+  BorderColor #375477
+  BackgroundColor<<S4>> #EDF7F0
+  BorderColor<<S4>> #49725A
+}
+hide circle
+hide empty members
+
+class Usuario {
+  id: UUID
+  nome: Texto
+  email: Texto
+  perfil: Perfil
+}
+
+class Recurso {
+  id: UUID
+  titulo: Texto
+  descricao: Texto
+  tipoMidia: TipoMidia
+  statusCuradoria: StatusCuradoria
+  bloqueadoModeracao: Booleano
+  --
+  submeter()
+  registrarDecisao()
+  podeSerPublicado(): Booleano
+}
+
+class MaterialRecurso {
+  origem: OrigemMaterial
+  urlExterna: URL [0..1]
+  chaveStorage: Texto [0..1]
+  statusVerificacao: StatusVerificacao
+  --
+  registrarVerificacao()
+}
+
+class Licenca {
+  codigo: Texto
+  nome: Texto
+  url: URL
+}
+
+class HabilidadeBncc {
+  codigo: Texto
+  descricao: Texto
+}
+
+class ComponenteCurricular {
+  nome: Texto
+}
+
+class AnoEscolar {
+  etapa: Texto
+  rotulo: Texto
+}
+
+class DecisaoCuradoria {
+  resultado: ResultadoCuradoria
+  justificativa: Texto [0..1]
+  registradaEm: DataHora
+}
+
+class OcorrenciaModeracao {
+  tipo: TipoOcorrencia
+  acao: Texto
+  detalhes: Texto
+  registradaEm: DataHora
+}
+
+class Avaliacao <<S4>> {
+  estrelas: Inteiro
+  comentario: Texto [0..1]
+  registradaEm: DataHora
+}
+
+class AdaptacaoAcessibilidade <<S4>> {
+  nome: Texto
+}
+
+class EventoDownload <<S4>> {
+  registradoEm: DataHora
+}
+
+Usuario "1" -- "0..*" Recurso : autoria
+Recurso "0..*" -- "1" Licenca : licenciamento
+Recurso "1" *-- "1" MaterialRecurso : material
+Recurso "0..*" -- "1..*" HabilidadeBncc : alinhamento BNCC
+HabilidadeBncc "0..*" -- "1" ComponenteCurricular : componente
+HabilidadeBncc "0..*" -- "1..*" AnoEscolar : anos aplicáveis
+Recurso "1" -up- "0..*" DecisaoCuradoria : histórico
+Usuario "1" -left- "0..*" DecisaoCuradoria : curador
+Recurso "1" -- "0..*" OcorrenciaModeracao : ocorrências
+Usuario "1" -- "0..*" OcorrenciaModeracao : moderador
+Recurso "1" -- "0..*" Avaliacao : avaliações
+Usuario "1" -- "0..*" Avaliacao : avaliador
+Recurso "0..*" -- "0..*" AdaptacaoAcessibilidade : adaptações
+Recurso "1" -- "0..*" EventoDownload : downloads
+
+legend bottom
+  S4 identifica classes previstas após o núcleo do Marco 2.
+  As operações descrevem comportamentos do domínio.
+endlegend
+@enduml
