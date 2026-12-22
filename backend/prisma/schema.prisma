@@ -1,0 +1,187 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum PerfilUsuario {
+  DOCENTE
+  CURADOR
+  MODERADOR
+  ADMIN
+}
+
+enum TipoMidia {
+  VIDEO
+  JOGO
+  PDF
+  PODCAST
+}
+
+enum StatusCuradoria {
+  PENDENTE
+  APROVADO
+  AJUSTES_SOLICITADOS
+  REJEITADO
+}
+
+enum OrigemMaterial {
+  ARQUIVO
+  LINK
+}
+
+enum StatusVerificacao {
+  PENDENTE
+  LIBERADO
+  REPROVADO
+  NAO_APLICAVEL
+}
+
+enum TipoOcorrenciaModeracao {
+  SPAM
+  LINK_QUEBRADO
+  ANEXO
+}
+
+model Usuario {
+  id                   String                @id @default(uuid()) @db.Uuid
+  nome                 String
+  email                String                @unique
+  senhaHash            String                @map("senha_hash")
+  perfil               PerfilUsuario         @default(DOCENTE)
+  recursos             Recurso[]
+  decisoesCuradoria    DecisaoCuradoria[]
+  ocorrenciasModeracao OcorrenciaModeracao[]
+
+  @@map("usuario")
+}
+
+model Licenca {
+  id       String    @id @default(uuid()) @db.Uuid
+  codigo   String    @unique
+  nome     String
+  url      String
+  recursos Recurso[]
+
+  @@map("licenca")
+}
+
+model ComponenteCurricular {
+  id          String           @id @default(uuid()) @db.Uuid
+  nome        String           @unique
+  habilidades HabilidadeBncc[]
+
+  @@map("componente_curricular")
+}
+
+model AnoEscolar {
+  id          String          @id @default(uuid()) @db.Uuid
+  etapa       String
+  rotulo      String
+  habilidades HabilidadeAno[]
+
+  @@unique([etapa, rotulo])
+  @@map("ano_escolar")
+}
+
+model HabilidadeBncc {
+  id           String               @id @default(uuid()) @db.Uuid
+  componenteId String               @map("componente_id") @db.Uuid
+  codigo       String               @unique
+  descricao    String
+  componente   ComponenteCurricular @relation(fields: [componenteId], references: [id])
+  anos         HabilidadeAno[]
+  recursos     RecursoHabilidade[]
+
+  @@map("habilidade_bncc")
+}
+
+model HabilidadeAno {
+  habilidadeId String         @map("habilidade_id") @db.Uuid
+  anoId        String         @map("ano_id") @db.Uuid
+  habilidade   HabilidadeBncc @relation(fields: [habilidadeId], references: [id], onDelete: Cascade)
+  ano          AnoEscolar     @relation(fields: [anoId], references: [id], onDelete: Cascade)
+
+  @@id([habilidadeId, anoId])
+  @@index([anoId, habilidadeId])
+  @@map("habilidade_ano")
+}
+
+model Recurso {
+  id                   String                @id @default(uuid()) @db.Uuid
+  autorId              String                @map("autor_id") @db.Uuid
+  licencaId            String                @map("licenca_id") @db.Uuid
+  titulo               String
+  descricao            String
+  tipoMidia            TipoMidia             @map("tipo_midia")
+  statusCuradoria      StatusCuradoria       @default(PENDENTE) @map("status_curadoria")
+  bloqueadoModeracao   Boolean               @default(false) @map("bloqueado_moderacao")
+  criadoEm             DateTime              @default(now()) @map("criado_em") @db.Timestamptz(6)
+  atualizadoEm         DateTime              @updatedAt @map("atualizado_em") @db.Timestamptz(6)
+  autor                Usuario               @relation(fields: [autorId], references: [id])
+  licenca              Licenca               @relation(fields: [licencaId], references: [id])
+  material             MaterialRecurso?
+  habilidades          RecursoHabilidade[]
+  decisoesCuradoria    DecisaoCuradoria[]
+  ocorrenciasModeracao OcorrenciaModeracao[]
+
+  @@index([statusCuradoria, criadoEm])
+  @@map("recurso")
+}
+
+model MaterialRecurso {
+  recursoId         String            @id @map("recurso_id") @db.Uuid
+  origem            OrigemMaterial
+  urlExterna        String?           @map("url_externa")
+  chaveStorage      String?           @unique @map("chave_storage")
+  tipoMime          String?           @map("tipo_mime")
+  tamanhoBytes      BigInt?           @map("tamanho_bytes")
+  statusVerificacao StatusVerificacao @map("status_verificacao")
+  verificadoEm      DateTime?         @map("verificado_em") @db.Timestamptz(6)
+  recurso           Recurso           @relation(fields: [recursoId], references: [id], onDelete: Cascade)
+
+  @@map("material_recurso")
+}
+
+model RecursoHabilidade {
+  recursoId    String         @map("recurso_id") @db.Uuid
+  habilidadeId String         @map("habilidade_id") @db.Uuid
+  recurso      Recurso        @relation(fields: [recursoId], references: [id], onDelete: Cascade)
+  habilidade   HabilidadeBncc @relation(fields: [habilidadeId], references: [id])
+
+  @@id([recursoId, habilidadeId])
+  @@index([habilidadeId, recursoId])
+  @@map("recurso_habilidade")
+}
+
+model DecisaoCuradoria {
+  id            String          @id @default(uuid()) @db.Uuid
+  recursoId     String          @map("recurso_id") @db.Uuid
+  curadorId     String          @map("curador_id") @db.Uuid
+  resultado     StatusCuradoria
+  justificativa String?
+  registradaEm  DateTime        @default(now()) @map("registrada_em") @db.Timestamptz(6)
+  recurso       Recurso         @relation(fields: [recursoId], references: [id], onDelete: Cascade)
+  curador       Usuario         @relation(fields: [curadorId], references: [id])
+
+  @@index([recursoId, registradaEm])
+  @@map("decisao_curadoria")
+}
+
+model OcorrenciaModeracao {
+  id           String                  @id @default(uuid()) @db.Uuid
+  recursoId    String                  @map("recurso_id") @db.Uuid
+  moderadorId  String                  @map("moderador_id") @db.Uuid
+  tipo         TipoOcorrenciaModeracao
+  acao         String
+  detalhes     String
+  registradaEm DateTime                @default(now()) @map("registrada_em") @db.Timestamptz(6)
+  recurso      Recurso                 @relation(fields: [recursoId], references: [id], onDelete: Cascade)
+  moderador    Usuario                 @relation(fields: [moderadorId], references: [id])
+
+  @@index([recursoId, registradaEm])
+  @@map("ocorrencia_moderacao")
+}
