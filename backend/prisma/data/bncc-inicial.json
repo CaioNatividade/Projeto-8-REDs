@@ -1,0 +1,59 @@
+{
+  "componentes": [
+    "Ciências",
+    "História",
+    "Matemática",
+    "Língua Portuguesa",
+    "Geografia"
+  ],
+  "anos": [
+    { "etapa": "Ensino Fundamental", "rotulo": "4º ano" },
+    { "etapa": "Ensino Fundamental", "rotulo": "5º ano" },
+    { "etapa": "Ensino Fundamental", "rotulo": "6º ano" },
+    { "etapa": "Ensino Fundamental", "rotulo": "7º ano" }
+  ],
+  "habilidades": [
+    {
+      "codigo": "EF06CI05",
+      "componente": "Ciências",
+      "anos": ["6º ano"],
+      "descricao": "Explicar a organização básica das células e seu papel como unidade estrutural e funcional dos seres vivos."
+    },
+    {
+      "codigo": "EF06CI06",
+      "componente": "Ciências",
+      "anos": ["6º ano"],
+      "descricao": "Concluir, com base na análise de ilustrações e/ou modelos (físicos ou digitais), que os organismos são um complexo arranjo de sistemas com diferentes níveis de organização."
+    },
+    {
+      "codigo": "EF06HI07",
+      "componente": "História",
+      "anos": ["6º ano"],
+      "descricao": "Identificar aspectos e formas de registro das sociedades antigas na África, no Oriente Médio e nas Américas, distinguindo alguns significados presentes na cultura material e na tradição oral dessas sociedades."
+    },
+    {
+      "codigo": "EF04MA09",
+      "componente": "Matemática",
+      "anos": ["4º ano"],
+      "descricao": "Reconhecer as frações unitárias mais usuais (1/2, 1/3, 1/4, 1/5, 1/10 e 1/100) como unidades de medida menores do que uma unidade, utilizando a reta numérica como recurso."
+    },
+    {
+      "codigo": "EF05MA03",
+      "componente": "Matemática",
+      "anos": ["5º ano"],
+      "descricao": "Identificar e representar frações (menores e maiores que a unidade), associando-as ao resultado de uma divisão ou à ideia de parte de um todo, utilizando a reta numérica como recurso."
+    },
+    {
+      "codigo": "EF04LP01",
+      "componente": "Língua Portuguesa",
+      "anos": ["4º ano"],
+      "descricao": "Grafar palavras utilizando regras de correspondência fonema-grafema regulares diretas e contextuais."
+    },
+    {
+      "codigo": "EF05GE05",
+      "componente": "Geografia",
+      "anos": ["5º ano"],
+      "descricao": "Identificar e comparar as mudanças dos tipos de trabalho e desenvolvimento tecnológico na agropecuária, na indústria, no comércio e nos serviços."
+    }
+  ]
+}
