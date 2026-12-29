@@ -52,9 +52,11 @@ export class RecursosService {
                     ...(filtros.disciplina
                       ? {
                           componente: {
-                            nome: {
-                              equals: filtros.disciplina.trim(),
-                              mode: 'insensitive',
+                            is: {
+                              nome: {
+                                equals: filtros.disciplina.trim(),
+                                mode: 'insensitive',
+                              },
                             },
                           },
                         }
@@ -95,8 +97,14 @@ export class RecursosService {
           include: {
             habilidade: {
               include: {
-                componente: { select: { nome: true } },
-                anos: { include: { ano: { select: { rotulo: true, etapa: true } } } },
+                componente: { select: { id: true, nome: true } },
+                areaConhecimento: { select: { id: true, nome: true } },
+                campoExperiencia: {
+                  select: { id: true, sigla: true, nome: true },
+                },
+                anos: {
+                  include: { ano: { select: { rotulo: true, etapa: true } } },
+                },
               },
             },
           },

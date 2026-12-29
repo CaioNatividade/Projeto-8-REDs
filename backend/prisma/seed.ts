@@ -4,6 +4,8 @@ import { readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import {
+  DocumentoBncc,
+  EtapaBncc,
   OrigemMaterial,
   PerfilUsuario,
   PrismaClient,
@@ -15,16 +17,69 @@ import {
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const prisma = new PrismaClient();
 
-interface BnccSeedData {
-  componentes: string[];
-  anos: Array<{ etapa: string; rotulo: string }>;
+type EtapaSlug = 'educacao_infantil' | 'ensino_fundamental' | 'ensino_medio';
+type DocumentoSlug = 'bncc-2018' | 'computacao-2022';
+
+interface BnccVigenteData {
+  etapas: Array<{
+    slug: EtapaSlug;
+    sigla: string;
+    nome: string;
+    ordem: number;
+  }>;
+  anos_escolares: Array<{
+    id: string;
+    etapa: EtapaSlug;
+    codigo: string;
+    rotulo: string;
+    segmento: string | null;
+    ordem: number;
+  }>;
+  areas_conhecimento: Array<{
+    slug: string;
+    etapa: EtapaSlug;
+    nome: string;
+  }>;
+  componentes_curriculares: Array<{
+    slug: string;
+    nome: string;
+    tem_habilidades_proprias: boolean;
+  }>;
+  campos_experiencia: Array<{
+    slug: string;
+    sigla: string;
+    nome: string;
+  }>;
   habilidades: Array<{
     codigo: string;
-    componente: string;
-    anos: string[];
     descricao: string;
+    etapa: EtapaSlug;
+    documento: DocumentoSlug;
+    componente_slug: string | null;
+    area_conhecimento_slug: string | null;
+    campo_experiencia_slug: string | null;
+    anos_ids: string[];
+    organizacao: {
+      unidade_tematica: string | null;
+      eixo: string | null;
+      pratica_linguagem: string | null;
+      campos_atuacao: string[];
+    };
+    objetos_conhecimento: string[];
+    fonte_pdf: string | null;
   }>;
 }
+
+const ETAPA_ENUM_MAP: Record<EtapaSlug, EtapaBncc> = {
+  educacao_infantil: EtapaBncc.EDUCACAO_INFANTIL,
+  ensino_fundamental: EtapaBncc.ENSINO_FUNDAMENTAL,
+  ensino_medio: EtapaBncc.ENSINO_MEDIO,
+};
+
+const DOCUMENTO_ENUM_MAP: Record<DocumentoSlug, DocumentoBncc> = {
+  'bncc-2018': DocumentoBncc.BNCC_2018,
+  'computacao-2022': DocumentoBncc.COMPUTACAO_2022,
+};
 
 function hashSenha(senha: string): string {
   const salt = randomBytes(16).toString('hex');
@@ -33,8 +88,10 @@ function hashSenha(senha: string): string {
 }
 
 async function main() {
-  const bnccPath = join(__dirname, 'data', 'bncc-inicial.json');
-  const bnccData = JSON.parse(readFileSync(bnccPath, 'utf-8')) as BnccSeedData;
+  const bnccPath = join(__dirname, 'data', 'bncc-oficial-vigente.json');
+  const bnccData = JSON.parse(
+    readFileSync(bnccPath, 'utf-8'),
+  ) as BnccVigenteData;
 
   const licencas = [
     {
@@ -62,78 +119,215 @@ async function main() {
     });
   }
 
+  const etapaNomePorSlug = new Map<EtapaSlug, string>(
+    bnccData.etapas.map((etapa) => [etapa.slug, etapa.nome]),
+  );
+
   const componentesMap = new Map<string, string>();
-  for (const nome of bnccData.componentes) {
-    const comp = await prisma.componenteCurricular.upsert({
-      where: { nome },
-      update: {},
-      create: { nome },
+  for (const comp of bnccData.componentes_curriculares) {
+    const registro = await prisma.componenteCurricular.upsert({
+      where: { nome: comp.nome },
+      update: {
+        slug: comp.slug,
+        temHabilidadesProprias: comp.tem_habilidades_proprias,
+      },
+      create: {
+        slug: comp.slug,
+        nome: comp.nome,
+        temHabilidadesProprias: comp.tem_habilidades_proprias,
+      },
     });
-    componentesMap.set(nome, comp.id);
+    componentesMap.set(comp.slug, registro.id);
+  }
+
+  const areasMap = new Map<string, string>();
+  for (const area of bnccData.areas_conhecimento) {
+    const registro = await prisma.areaConhecimento.upsert({
+      where: { slug: area.slug },
+      update: {
+        etapa: ETAPA_ENUM_MAP[area.etapa],
+        nome: area.nome,
+      },
+      create: {
+        slug: area.slug,
+        etapa: ETAPA_ENUM_MAP[area.etapa],
+        nome: area.nome,
+      },
+    });
+    areasMap.set(area.slug, registro.id);
+  }
+
+  const camposMap = new Map<string, string>();
+  for (const campo of bnccData.campos_experiencia) {
+    const registro = await prisma.campoExperiencia.upsert({
+      where: { slug: campo.slug },
+      update: {
+        sigla: campo.sigla,
+        nome: campo.nome,
+      },
+      create: {
+        slug: campo.slug,
+        sigla: campo.sigla,
+        nome: campo.nome,
+      },
+    });
+    camposMap.set(campo.slug, registro.id);
   }
 
   const anosMap = new Map<string, string>();
-  for (const ano of bnccData.anos) {
+  for (const ano of bnccData.anos_escolares) {
+    const etapaNome = etapaNomePorSlug.get(ano.etapa);
+    if (!etapaNome) {
+      throw new Error(`Etapa não encontrada para o ano escolar: ${ano.id}`);
+    }
+
     const registro = await prisma.anoEscolar.upsert({
       where: {
         etapa_rotulo: {
-          etapa: ano.etapa,
+          etapa: etapaNome,
           rotulo: ano.rotulo,
         },
       },
-      update: {},
-      create: ano,
-    });
-    anosMap.set(ano.rotulo, registro.id);
-  }
-
-  const habilidadesMap = new Map<string, string>();
-  for (const hab of bnccData.habilidades) {
-    const componenteId = componentesMap.get(hab.componente);
-    if (!componenteId) {
-      throw new Error(`Componente curricular não encontrado: ${hab.componente}`);
-    }
-
-    const habilidade = await prisma.habilidadeBncc.upsert({
-      where: { codigo: hab.codigo },
       update: {
-        descricao: hab.descricao,
-        componenteId,
+        codigoExterno: ano.id,
+        segmento: ano.segmento,
+        ordem: ano.ordem,
       },
       create: {
-        codigo: hab.codigo,
-        descricao: hab.descricao,
-        componenteId,
+        codigoExterno: ano.id,
+        etapa: etapaNome,
+        rotulo: ano.rotulo,
+        segmento: ano.segmento,
+        ordem: ano.ordem,
       },
     });
-    habilidadesMap.set(hab.codigo, habilidade.id);
+    anosMap.set(ano.id, registro.id);
+  }
 
-    for (const rotuloAno of hab.anos) {
-      const anoId = anosMap.get(rotuloAno);
-      if (!anoId) {
-        throw new Error(`Ano escolar não encontrado: ${rotuloAno}`);
-      }
-      await prisma.habilidadeAno.upsert({
-        where: {
-          habilidadeId_anoId: {
-            habilidadeId: habilidade.id,
-            anoId,
+  const habilidadesPayload = bnccData.habilidades.map((hab) => {
+    const componenteId = hab.componente_slug
+      ? (componentesMap.get(hab.componente_slug) ?? null)
+      : null;
+    if (hab.componente_slug && !componenteId) {
+      throw new Error(
+        `Componente curricular não encontrado: ${hab.componente_slug}`,
+      );
+    }
+
+    const areaConhecimentoId = hab.area_conhecimento_slug
+      ? (areasMap.get(hab.area_conhecimento_slug) ?? null)
+      : null;
+    if (hab.area_conhecimento_slug && !areaConhecimentoId) {
+      throw new Error(
+        `Área do conhecimento não encontrada: ${hab.area_conhecimento_slug}`,
+      );
+    }
+
+    const campoExperienciaId = hab.campo_experiencia_slug
+      ? (camposMap.get(hab.campo_experiencia_slug) ?? null)
+      : null;
+    if (hab.campo_experiencia_slug && !campoExperienciaId) {
+      throw new Error(
+        `Campo de experiência não encontrado: ${hab.campo_experiencia_slug}`,
+      );
+    }
+
+    return {
+      codigo: hab.codigo,
+      descricao: hab.descricao,
+      etapa: ETAPA_ENUM_MAP[hab.etapa],
+      documento: DOCUMENTO_ENUM_MAP[hab.documento],
+      componenteId,
+      areaConhecimentoId,
+      campoExperienciaId,
+      unidadeTematica: hab.organizacao.unidade_tematica,
+      eixo: hab.organizacao.eixo,
+      praticaLinguagem: hab.organizacao.pratica_linguagem,
+      camposAtuacao: hab.organizacao.campos_atuacao,
+      objetosConhecimento: hab.objetos_conhecimento,
+      fontePdf: hab.fonte_pdf,
+    };
+  });
+
+  const existentesAntes = await prisma.habilidadeBncc.findMany({
+    select: { codigo: true },
+  });
+  const codigosJaExistentes = new Set(
+    existentesAntes.map((item) => item.codigo),
+  );
+
+  await prisma.habilidadeBncc.createMany({
+    data: habilidadesPayload,
+    skipDuplicates: true,
+  });
+
+  const habilidadesParaAtualizar = habilidadesPayload.filter((item) =>
+    codigosJaExistentes.has(item.codigo),
+  );
+
+  // Atualiza registros pré-existentes (ex.: amostra anterior) em lotes para manter idempotência
+  const tamanhoLote = 100;
+  for (let i = 0; i < habilidadesParaAtualizar.length; i += tamanhoLote) {
+    const lote = habilidadesParaAtualizar.slice(i, i + tamanhoLote);
+    await prisma.$transaction(
+      lote.map((item) =>
+        prisma.habilidadeBncc.update({
+          where: { codigo: item.codigo },
+          data: {
+            descricao: item.descricao,
+            etapa: item.etapa,
+            documento: item.documento,
+            componenteId: item.componenteId,
+            areaConhecimentoId: item.areaConhecimentoId,
+            campoExperienciaId: item.campoExperienciaId,
+            unidadeTematica: item.unidadeTematica,
+            eixo: item.eixo,
+            praticaLinguagem: item.praticaLinguagem,
+            camposAtuacao: item.camposAtuacao,
+            objetosConhecimento: item.objetosConhecimento,
+            fontePdf: item.fontePdf,
           },
-        },
-        update: {},
-        create: {
-          habilidadeId: habilidade.id,
-          anoId,
-        },
-      });
+        }),
+      ),
+    );
+  }
+
+  const existentes = await prisma.habilidadeBncc.findMany({
+    select: { id: true, codigo: true },
+  });
+  const habilidadesMap = new Map<string, string>(
+    existentes.map((item) => [item.codigo, item.id]),
+  );
+
+  const vinculosAno: Array<{ habilidadeId: string; anoId: string }> = [];
+  for (const hab of bnccData.habilidades) {
+    const habilidadeId = habilidadesMap.get(hab.codigo);
+    if (!habilidadeId) {
+      throw new Error(`Habilidade não encontrada após inserção: ${hab.codigo}`);
+    }
+
+    for (const anoCodigo of hab.anos_ids) {
+      const anoId = anosMap.get(anoCodigo);
+      if (!anoId) {
+        throw new Error(`Ano escolar não encontrado: ${anoCodigo}`);
+      }
+      vinculosAno.push({ habilidadeId, anoId });
     }
   }
+
+  await prisma.habilidadeAno.createMany({
+    data: vinculosAno,
+    skipDuplicates: true,
+  });
 
   const senhaPadrao = hashSenha('Demo@2026');
 
   const docente = await prisma.usuario.upsert({
     where: { email: 'docente.demo@rede.local' },
-    update: { nome: 'Prof. Gabriel Toledo (Demo)', perfil: PerfilUsuario.DOCENTE },
+    update: {
+      nome: 'Prof. Gabriel Toledo (Demo)',
+      perfil: PerfilUsuario.DOCENTE,
+    },
     create: {
       nome: 'Prof. Gabriel Toledo (Demo)',
       email: 'docente.demo@rede.local',
@@ -144,7 +338,10 @@ async function main() {
 
   const curador = await prisma.usuario.upsert({
     where: { email: 'curador.demo@rede.local' },
-    update: { nome: 'Profa. Valéria Campos (Demo)', perfil: PerfilUsuario.CURADOR },
+    update: {
+      nome: 'Profa. Valéria Campos (Demo)',
+      perfil: PerfilUsuario.CURADOR,
+    },
     create: {
       nome: 'Profa. Valéria Campos (Demo)',
       email: 'curador.demo@rede.local',
@@ -166,7 +363,10 @@ async function main() {
 
   await prisma.usuario.upsert({
     where: { email: 'admin.demo@rede.local' },
-    update: { nome: 'Administrador da Rede (Demo)', perfil: PerfilUsuario.ADMIN },
+    update: {
+      nome: 'Administrador da Rede (Demo)',
+      perfil: PerfilUsuario.ADMIN,
+    },
     create: {
       nome: 'Administrador da Rede (Demo)',
       email: 'admin.demo@rede.local',
@@ -218,7 +418,9 @@ async function main() {
     }
   }
 
-  console.log('Seed concluído: licenças, BNCC, usuários demo (incluindo ADMIN) e recurso exemplo.');
+  console.log(
+    `Seed concluído: ${licencas.length} licenças, ${componentesMap.size} componentes, ${areasMap.size} áreas, ${camposMap.size} campos de experiência, ${anosMap.size} anos/faixas, ${habilidadesPayload.length} habilidades BNCC (${vinculosAno.length} vínculos ano), usuários demo (incluindo ADMIN) e recurso exemplo.`,
+  );
 }
 
 main()

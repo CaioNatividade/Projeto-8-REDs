@@ -14,6 +14,17 @@ enum PerfilUsuario {
   ADMIN
 }
 
+enum EtapaBncc {
+  EDUCACAO_INFANTIL
+  ENSINO_FUNDAMENTAL
+  ENSINO_MEDIO
+}
+
+enum DocumentoBncc {
+  BNCC_2018
+  COMPUTACAO_2022
+}
+
 enum TipoMidia {
   VIDEO
   JOGO
@@ -70,32 +81,76 @@ model Licenca {
 }
 
 model ComponenteCurricular {
-  id          String           @id @default(uuid()) @db.Uuid
-  nome        String           @unique
-  habilidades HabilidadeBncc[]
+  id                     String           @id @default(uuid()) @db.Uuid
+  slug                   String?          @unique
+  nome                   String           @unique
+  temHabilidadesProprias Boolean          @default(true) @map("tem_habilidades_proprias")
+  habilidades            HabilidadeBncc[]
 
   @@map("componente_curricular")
 }
 
+model AreaConhecimento {
+  id          String           @id @default(uuid()) @db.Uuid
+  slug        String           @unique
+  etapa       EtapaBncc
+  nome        String
+  habilidades HabilidadeBncc[]
+
+  @@index([etapa])
+  @@map("area_conhecimento")
+}
+
+model CampoExperiencia {
+  id          String           @id @default(uuid()) @db.Uuid
+  slug        String           @unique
+  sigla       String           @unique
+  nome        String
+  habilidades HabilidadeBncc[]
+
+  @@map("campo_experiencia")
+}
+
 model AnoEscolar {
-  id          String          @id @default(uuid()) @db.Uuid
-  etapa       String
-  rotulo      String
-  habilidades HabilidadeAno[]
+  id            String          @id @default(uuid()) @db.Uuid
+  codigoExterno String?         @unique @map("codigo_externo")
+  etapa         String
+  rotulo        String
+  segmento      String?
+  ordem         Int             @default(0)
+  habilidades   HabilidadeAno[]
 
   @@unique([etapa, rotulo])
+  @@index([ordem])
   @@map("ano_escolar")
 }
 
 model HabilidadeBncc {
-  id           String               @id @default(uuid()) @db.Uuid
-  componenteId String               @map("componente_id") @db.Uuid
-  codigo       String               @unique
-  descricao    String
-  componente   ComponenteCurricular @relation(fields: [componenteId], references: [id])
-  anos         HabilidadeAno[]
-  recursos     RecursoHabilidade[]
+  id                  String                @id @default(uuid()) @db.Uuid
+  componenteId        String?               @map("componente_id") @db.Uuid
+  areaConhecimentoId  String?               @map("area_conhecimento_id") @db.Uuid
+  campoExperienciaId  String?               @map("campo_experiencia_id") @db.Uuid
+  etapa               EtapaBncc             @default(ENSINO_FUNDAMENTAL)
+  documento           DocumentoBncc         @default(BNCC_2018)
+  codigo              String                @unique
+  descricao           String
+  unidadeTematica     String?               @map("unidade_tematica")
+  eixo                String?
+  praticaLinguagem    String?               @map("pratica_linguagem")
+  camposAtuacao       String[]              @default([]) @map("campos_atuacao")
+  objetosConhecimento String[]              @default([]) @map("objetos_conhecimento")
+  fontePdf            String?               @map("fonte_pdf")
+  componente          ComponenteCurricular? @relation(fields: [componenteId], references: [id], onDelete: SetNull)
+  areaConhecimento    AreaConhecimento?     @relation(fields: [areaConhecimentoId], references: [id], onDelete: SetNull)
+  campoExperiencia    CampoExperiencia?     @relation(fields: [campoExperienciaId], references: [id], onDelete: SetNull)
+  anos                HabilidadeAno[]
+  recursos            RecursoHabilidade[]
 
+  @@index([componenteId])
+  @@index([areaConhecimentoId])
+  @@index([campoExperienciaId])
+  @@index([etapa])
+  @@index([documento])
   @@map("habilidade_bncc")
 }
 
