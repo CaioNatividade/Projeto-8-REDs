@@ -1,0 +1,18 @@
+# Banco descartável dos testes e2e, separado do banco de desenvolvimento.
+name: reds-e2e
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: reds
+      POSTGRES_PASSWORD: reds_e2e
+      POSTGRES_DB: reds_e2e
+    ports:
+      - '5433:5432'
+    tmpfs:
+      - /var/lib/postgresql/data
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -h 127.0.0.1 -U reds -d reds_e2e']
+      interval: 1s
+      timeout: 3s
+      retries: 30
