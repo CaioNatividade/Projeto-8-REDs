@@ -10,6 +10,7 @@ O [README principal](../README.md) é a porta de entrada. Este índice explica o
 | Regras de contribuição | [CONTRIBUTING](../CONTRIBUTING.md) | Atualizar por PR quando o fluxo mudar |
 | Referências e exigências acadêmicas | [Referências](referencias.md) | Registrar fonte e data de conferência |
 | Decisões tecnológicas e diagramas | [arquitetura/](arquitetura/README.md) | Manter justificativa, fonte editável e issue de origem |
+| Documentação e coleção da API (Postman/Bruno) | [api/](api/README.md) | Manter coleção alinhada às rotas implementadas e ao Swagger |
 | Wireframes e links do protótipo | [prototipo/](prototipo/README.md) | Identificar versão, autor e revisão |
 | Registros de resultados e verificações | [evidencias/](evidencias/README.md) | Apontar para PR/artefato e explicar o que comprova |
 | Decisões de reunião e encaminhamentos | [reunioes/](reunioes/README.md) | Registrar participantes reais e responsáveis pelas ações |
