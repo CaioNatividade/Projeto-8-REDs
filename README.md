@@ -46,6 +46,8 @@ Cada mudança deve explicar **o que foi feito, por que foi feito, quem contribui
 
 ## Estrutura
 
+- [backend/](backend/README.md): API em NestJS, Prisma e PostgreSQL.
+- [frontend/](frontend/README.md): aplicação web em React.
 - [docs/](docs/README.md): organização, referências e mapa dos documentos.
 - [docs/arquitetura/](docs/arquitetura/README.md): decisões tecnológicas e diagramas, quando produzidos.
 - [docs/prototipo/](docs/prototipo/README.md): links de versões e exportações dos wireframes.
@@ -54,4 +56,4 @@ Cada mudança deve explicar **o que foi feito, por que foi feito, quem contribui
 - [docs/entregas/](docs/entregas/README.md): organização das versões de cada marco e comprovantes de envio.
 - [.github/](.github/): modelos de issues e pull requests.
 
-O código e suas instruções de execução serão adicionados após a decisão de arquitetura. Os originais do Moodle ficam fora deste repositório. As [orientações para agentes](AGENTS.md) complementam o fluxo da equipe.
+As instruções de execução ficam no README de cada aplicação. Os originais do Moodle ficam fora deste repositório. As [orientações para agentes](AGENTS.md) complementam o fluxo da equipe.
