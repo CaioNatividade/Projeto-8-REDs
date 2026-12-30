@@ -1,0 +1,695 @@
+{
+  "info": {
+    "name": "Projeto 8 · API REDs BNCC",
+    "description": "Coleção de endpoints da API REST do Repositório Municipal de Recursos Educacionais Digitais (REDs) alinhados à BNCC (UNIVASF - Projeto 8). Importável no Postman e no Bruno.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:3000",
+      "type": "string"
+    },
+    {
+      "key": "accessToken",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "usuarioId",
+      "value": "",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "Saúde",
+      "description": "Verificação de disponibilidade da API e conexão com o PostgreSQL.",
+      "item": [
+        {
+          "name": "Healthcheck da API e banco",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/health",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "health"
+              ]
+            },
+            "description": "Verifica disponibilidade do serviço NestJS e da conexão com o PostgreSQL (retorna status ok e timestamp)."
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Autenticação",
+      "description": "Cadastro público de docentes, login JWT e consulta do usuário autenticado.",
+      "item": [
+        {
+          "name": "Cadastrar docente",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/auth/cadastro",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "auth",
+                "cadastro"
+              ]
+            },
+            "description": "Cria conta pública com perfil padrão DOCENTE e retorna token JWT. Salva accessToken e usuarioId automaticamente.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nome\": \"Profa. Tânia Mota\",\n  \"email\": \"tania.mota@escola.edu.br\",\n  \"senha\": \"SenhaForte@2026\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code === 200 || pm.response.code === 201) {",
+                  "  const data = pm.response.json();",
+                  "  if (data.accessToken) {",
+                  "    pm.collectionVariables.set('accessToken', data.accessToken);",
+                  "  }",
+                  "  if (data.usuario && data.usuario.id) {",
+                  "    pm.collectionVariables.set('usuarioId', data.usuario.id);",
+                  "  }",
+                  "}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Login (Admin Demo)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/auth/login",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "auth",
+                "login"
+              ]
+            },
+            "description": "Autentica o administrador demo do seed (perfil ADMIN) e salva o accessToken automaticamente para as rotas protegidas.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"admin.demo@rede.local\",\n  \"senha\": \"Demo@2026\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code === 200 || pm.response.code === 201) {",
+                  "  const data = pm.response.json();",
+                  "  if (data.accessToken) {",
+                  "    pm.collectionVariables.set('accessToken', data.accessToken);",
+                  "  }",
+                  "  if (data.usuario && data.usuario.id) {",
+                  "    pm.collectionVariables.set('usuarioId', data.usuario.id);",
+                  "  }",
+                  "}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Login (Docente Demo)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/auth/login",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "auth",
+                "login"
+              ]
+            },
+            "description": "Autentica o docente demo do seed (perfil DOCENTE). Útil para validar resposta 403 Forbidden nas rotas restritas a ADMIN.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"docente.demo@rede.local\",\n  \"senha\": \"Demo@2026\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code === 200 || pm.response.code === 201) {",
+                  "  const data = pm.response.json();",
+                  "  if (data.accessToken) {",
+                  "    pm.collectionVariables.set('accessToken', data.accessToken);",
+                  "  }",
+                  "  if (data.usuario && data.usuario.id) {",
+                  "    pm.collectionVariables.set('usuarioId', data.usuario.id);",
+                  "  }",
+                  "}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Consultar perfil autenticado (/auth/me)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/auth/me",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "auth",
+                "me"
+              ]
+            },
+            "description": "Retorna id, nome, email e perfil do usuário autenticado pelo token JWT.",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{accessToken}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Usuários (Admin)",
+      "description": "Gestão administrativa de perfis RBAC (restrita ao perfil ADMIN).",
+      "item": [
+        {
+          "name": "Listar usuários e perfis",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/usuarios",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "usuarios"
+              ]
+            },
+            "description": "Lista todos os usuários cadastrados e seus perfis. Requer token JWT de um usuário ADMIN.",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{accessToken}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Atualizar perfil de usuário",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/usuarios/{{usuarioId}}/perfil",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "usuarios",
+                "{{usuarioId}}",
+                "perfil"
+              ]
+            },
+            "description": "Altera o perfil de um usuário (DOCENTE, CURADOR, MODERADOR ou ADMIN). Requer perfil ADMIN e impede remover o último administrador ativo.",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{accessToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"perfil\": \"CURADOR\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "BNCC",
+      "description": "Consulta e autocompletar de habilidades, componentes, áreas, campos de experiência e anos escolares da BNCC (US01).",
+      "item": [
+        {
+          "name": "Buscar habilidades por prefixo ou termo",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/bncc/habilidades?q=EF06",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "bncc",
+                "habilidades"
+              ],
+              "query": [
+                {
+                  "key": "q",
+                  "value": "EF06",
+                  "description": "Prefixo do código ou termo da descrição",
+                  "disabled": false
+                },
+                {
+                  "key": "componente",
+                  "value": "Ciências",
+                  "description": "Nome ou slug do componente curricular",
+                  "disabled": true
+                },
+                {
+                  "key": "etapa",
+                  "value": "ENSINO_FUNDAMENTAL",
+                  "description": "EDUCACAO_INFANTIL, ENSINO_FUNDAMENTAL ou ENSINO_MEDIO (PR BNCC vigente)",
+                  "disabled": true
+                },
+                {
+                  "key": "documento",
+                  "value": "BNCC_2018",
+                  "description": "BNCC_2018 ou COMPUTACAO_2022 (PR BNCC vigente)",
+                  "disabled": true
+                },
+                {
+                  "key": "area",
+                  "value": "em-ciencias-humanas-e-sociais-aplicadas",
+                  "description": "Nome ou slug da área do conhecimento (PR BNCC vigente)",
+                  "disabled": true
+                },
+                {
+                  "key": "campoExperiencia",
+                  "value": "CG",
+                  "description": "Nome, sigla ou slug do campo de experiência da EI (PR BNCC vigente)",
+                  "disabled": true
+                },
+                {
+                  "key": "ano",
+                  "value": "6º ano",
+                  "description": "Rótulo ou código do ano escolar (PR BNCC vigente)",
+                  "disabled": true
+                },
+                {
+                  "key": "limite",
+                  "value": "20",
+                  "description": "Máximo de resultados (1 a 100; padrão 20) (PR BNCC vigente)",
+                  "disabled": true
+                }
+              ]
+            },
+            "description": "Autocompletar de habilidades BNCC por prefixo do código ou termo da descrição. Filtros opcionais adicionais (etapa, documento, area, campoExperiencia, ano, limite) ficam disponíveis com a base BNCC vigente (PR #30)."
+          },
+          "response": []
+        },
+        {
+          "name": "Buscar habilidades da Educação Infantil por Campo de Experiência",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/bncc/habilidades?etapa=EDUCACAO_INFANTIL&campoExperiencia=CG",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "bncc",
+                "habilidades"
+              ],
+              "query": [
+                {
+                  "key": "etapa",
+                  "value": "EDUCACAO_INFANTIL",
+                  "description": "Etapa Educação Infantil",
+                  "disabled": false
+                },
+                {
+                  "key": "campoExperiencia",
+                  "value": "CG",
+                  "description": "Corpo, gestos e movimentos",
+                  "disabled": false
+                }
+              ]
+            },
+            "description": "Exemplo de filtro na Educação Infantil (disponível após merge da base BNCC vigente)."
+          },
+          "response": []
+        },
+        {
+          "name": "Buscar habilidades do Ensino Médio por Área do Conhecimento",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/bncc/habilidades?etapa=ENSINO_MEDIO&area=em-ciencias-humanas-e-sociais-aplicadas",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "bncc",
+                "habilidades"
+              ],
+              "query": [
+                {
+                  "key": "etapa",
+                  "value": "ENSINO_MEDIO",
+                  "description": "Etapa Ensino Médio",
+                  "disabled": false
+                },
+                {
+                  "key": "area",
+                  "value": "em-ciencias-humanas-e-sociais-aplicadas",
+                  "description": "Área do conhecimento",
+                  "disabled": false
+                }
+              ]
+            },
+            "description": "Exemplo de filtro no Ensino Médio por área do conhecimento (disponível após merge da base BNCC vigente)."
+          },
+          "response": []
+        },
+        {
+          "name": "Buscar habilidades do Complemento de Computação (2022)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/bncc/habilidades?documento=COMPUTACAO_2022",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "bncc",
+                "habilidades"
+              ],
+              "query": [
+                {
+                  "key": "documento",
+                  "value": "COMPUTACAO_2022",
+                  "description": "Complemento de Computação 2022",
+                  "disabled": false
+                }
+              ]
+            },
+            "description": "Filtra habilidades do Complemento de Computação na Educação Básica (disponível após merge da base BNCC vigente)."
+          },
+          "response": []
+        },
+        {
+          "name": "Consultar habilidade por código exato",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/bncc/habilidades/EF07MA33",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "bncc",
+                "habilidades",
+                "EF07MA33"
+              ]
+            },
+            "description": "Consulta detalhada de uma habilidade pelo código oficial BNCC (disponível após merge da base BNCC vigente; retorna 404 se não existir)."
+          },
+          "response": []
+        },
+        {
+          "name": "Listar componentes curriculares",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/bncc/componentes",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "bncc",
+                "componentes"
+              ],
+              "query": [
+                {
+                  "key": "todos",
+                  "value": "false",
+                  "description": "Use true para listar todos os 15 componentes oficiais (PR BNCC vigente)",
+                  "disabled": true
+                }
+              ]
+            },
+            "description": "Lista os componentes curriculares cadastrados. Com a base BNCC vigente, aceita ?todos=true para incluir componentes exclusivos do EM sem código próprio."
+          },
+          "response": []
+        },
+        {
+          "name": "Listar áreas do conhecimento",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/bncc/areas",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "bncc",
+                "areas"
+              ],
+              "query": [
+                {
+                  "key": "etapa",
+                  "value": "ENSINO_MEDIO",
+                  "description": "Filtra por etapa (ENSINO_FUNDAMENTAL ou ENSINO_MEDIO)",
+                  "disabled": true
+                }
+              ]
+            },
+            "description": "Lista as áreas do conhecimento cadastradas para EF e EM (disponível após merge da base BNCC vigente)."
+          },
+          "response": []
+        },
+        {
+          "name": "Listar campos de experiência (EI)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/bncc/campos-experiencia",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "bncc",
+                "campos-experiencia"
+              ]
+            },
+            "description": "Lista os 5 campos de experiência oficiais da Educação Infantil (disponível após merge da base BNCC vigente)."
+          },
+          "response": []
+        },
+        {
+          "name": "Listar anos e faixas escolares",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/bncc/anos",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "bncc",
+                "anos"
+              ],
+              "query": [
+                {
+                  "key": "etapa",
+                  "value": "ENSINO_FUNDAMENTAL",
+                  "description": "Filtra por etapa (PR BNCC vigente)",
+                  "disabled": true
+                }
+              ]
+            },
+            "description": "Lista os anos escolares e faixas etárias cadastrados."
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Recursos (Catálogo Público)",
+      "description": "Listagem e filtros de REDs aprovados na curadoria e não bloqueados pela moderação (US01, US03).",
+      "item": [
+        {
+          "name": "Listar catálogo público",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/recursos",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "recursos"
+              ]
+            },
+            "description": "Retorna todos os recursos com status APROVADO, bloqueadoModeracao=false e material liberado ou link."
+          },
+          "response": []
+        },
+        {
+          "name": "Filtrar recursos por habilidade BNCC (US01)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/recursos?habilidade=EF06HI07",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "recursos"
+              ],
+              "query": [
+                {
+                  "key": "habilidade",
+                  "value": "EF06HI07",
+                  "description": "Código oficial da habilidade BNCC",
+                  "disabled": false
+                }
+              ]
+            },
+            "description": "Filtra recursos associados à habilidade EF06HI07 (retorna o recurso de exemplo 'Jogo de Cartas: Egito Antigo')."
+          },
+          "response": []
+        },
+        {
+          "name": "Filtrar recursos por disciplina, ano e mídia (US03)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/recursos?disciplina=História&ano=6º ano&midia=JOGO",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "recursos"
+              ],
+              "query": [
+                {
+                  "key": "disciplina",
+                  "value": "História",
+                  "description": "Nome do componente curricular",
+                  "disabled": false
+                },
+                {
+                  "key": "ano",
+                  "value": "6º ano",
+                  "description": "Rótulo do ano escolar",
+                  "disabled": false
+                },
+                {
+                  "key": "midia",
+                  "value": "JOGO",
+                  "description": "Tipo de mídia (VIDEO, JOGO, PDF, PODCAST)",
+                  "disabled": false
+                }
+              ]
+            },
+            "description": "Combina filtros de disciplina, ano escolar e tipo de mídia (VIDEO, JOGO, PDF ou PODCAST)."
+          },
+          "response": []
+        }
+      ]
+    }
+  ]
+}
