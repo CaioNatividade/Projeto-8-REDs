@@ -1,5 +1,6 @@
 import { screen, waitFor, within } from '@testing-library/react';
 import { http, HttpResponse } from 'msw';
+import { MemoryRouter } from 'react-router';
 import { recurso } from '@/test/dados';
 import { abrir, renderizar } from '@/test/renderizar';
 import { API, servidor } from '@/test/servidor';
@@ -107,21 +108,65 @@ it('mostra erro com nova tentativa', async () => {
 
 describe('CardRecurso', () => {
   it('abre o link do recurso', () => {
-    renderizar(<CardRecurso recurso={recurso} />);
+    renderizar(
+      <MemoryRouter>
+        <CardRecurso recurso={recurso} />
+      </MemoryRouter>,
+    );
     expect(
       screen.getByRole('link', { name: /Acessar recurso/ }),
     ).toHaveAttribute('href', 'https://exemplo.edu.br/egito');
     expect(screen.getByText('6º ano · História · Jogo')).toBeVisible();
   });
 
+  it('exibe campo de experiência ou área quando componente é nulo (EI/EM)', () => {
+    renderizar(
+      <MemoryRouter>
+        <CardRecurso
+          recurso={{
+            ...recurso,
+            habilidades: [
+              {
+                habilidade: {
+                  id: 'h-ei',
+                  codigo: 'EI01CG01',
+                  descricao: 'Movimentar as partes do corpo.',
+                  componente: null,
+                  campoExperiencia: {
+                    id: 'ce1',
+                    sigla: 'CG',
+                    nome: 'Corpo, gestos e movimentos',
+                  },
+                  anos: [
+                    {
+                      ano: {
+                        rotulo: 'Bebês (0 a 1a6m)',
+                        etapa: 'Educação Infantil',
+                      },
+                    },
+                  ],
+                },
+              },
+            ],
+          }}
+        />
+      </MemoryRouter>,
+    );
+    expect(
+      screen.getByText('Bebês (0 a 1a6m) · Corpo, gestos e movimentos · Jogo'),
+    ).toBeVisible();
+  });
+
   it('não abre endereços que não sejam da web', () => {
     renderizar(
-      <CardRecurso
-        recurso={{
-          ...recurso,
-          material: { ...recurso.material!, urlExterna: 'javascript:alert(1)' },
-        }}
-      />,
+      <MemoryRouter>
+        <CardRecurso
+          recurso={{
+            ...recurso,
+            material: { ...recurso.material!, urlExterna: 'javascript:alert(1)' },
+          }}
+        />
+      </MemoryRouter>,
     );
     expect(screen.queryByRole('link', { name: /Acessar recurso/ })).toBeNull();
   });

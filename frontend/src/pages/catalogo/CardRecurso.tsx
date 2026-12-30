@@ -1,4 +1,5 @@
 import { BadgeCheckIcon, ExternalLinkIcon } from 'lucide-react';
+import { Link } from 'react-router';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import {
@@ -9,18 +10,24 @@ import {
   CardHeader,
   CardTitle,
 } from '@/components/ui/card';
-import { ROTULO_MIDIA, type Recurso } from '@/types/recurso';
+import {
+  ROTULO_MIDIA,
+  rotuloCurricular,
+  type Recurso,
+} from '@/types/recurso';
 
-const semRepetir = (valores: string[]) => [...new Set(valores)].join(', ');
+const semRepetir = (valores: string[]) =>
+  [...new Set(valores.filter(Boolean))].join(', ');
 
 export function CardRecurso({ recurso }: { recurso: Recurso }) {
-  const { titulo, descricao, tipoMidia, autor, licenca, material } = recurso;
+  const { id, titulo, descricao, tipoMidia, autor, licenca, material } =
+    recurso;
   const habilidades = recurso.habilidades.map(({ habilidade }) => habilidade);
   const resumo = [
     semRepetir(
       habilidades.flatMap(({ anos }) => anos.map(({ ano }) => ano.rotulo)),
     ),
-    semRepetir(habilidades.map(({ componente }) => componente.nome)),
+    semRepetir(habilidades.map(rotuloCurricular)),
     ROTULO_MIDIA[tipoMidia],
   ].filter(Boolean);
   // O endereço vem de quem enviou o recurso: só abre links da web.
@@ -32,7 +39,14 @@ export function CardRecurso({ recurso }: { recurso: Recurso }) {
     <Card className="h-full">
       <CardHeader>
         <CardTitle>
-          <h2>{titulo}</h2>
+          <h2>
+            <Link
+              to={`/recursos/${id}`}
+              className="hover:text-primary hover:underline underline-offset-4"
+            >
+              {titulo}
+            </Link>
+          </h2>
         </CardTitle>
         <CardDescription>
           <p>{resumo.join(' · ')}</p>

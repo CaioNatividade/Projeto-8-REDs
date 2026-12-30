@@ -11,8 +11,8 @@ Esta pasta reúne a coleção pronta da API REST do **Projeto 8** para testes r�
 
 | Arquivo | Finalidade |
 | --- | --- |
-| [`projeto-8-reds.postman_collection.json`](projeto-8-reds.postman_collection.json) | Coleção Postman v2.1 com os 19 endpoints/cenários iniciais (5 grupos) e script automático para salvar `accessToken` e `usuarioId` após login/cadastro. |
-| [`projeto-8-reds.local.postman_environment.json`](projeto-8-reds.local.postman_environment.json) | Variáveis de ambiente prontas para execução local (`baseUrl = http://localhost:3000`, `accessToken`, `usuarioId`). |
+| [`projeto-8-reds.postman_collection.json`](projeto-8-reds.postman_collection.json) | Coleção Postman v2.1 com os 30 endpoints/cenários do núcleo (8 grupos) e scripts automáticos para salvar `accessToken`, `usuarioId`, `licencaId` e `recursoId`. |
+| [`projeto-8-reds.local.postman_environment.json`](projeto-8-reds.local.postman_environment.json) | Variáveis de ambiente prontas para execução local (`baseUrl = http://localhost:3000`, `accessToken`, `usuarioId`, `licencaId`, `recursoId`). |
 
 ## Como importar
 
@@ -51,5 +51,16 @@ Com o PostgreSQL e o backend rodando (`backend/README.md`):
 | BNCC | `GET /bncc/campos-experiencia` | Público | Lista campos de experiência da EI *(base BNCC vigente)* |
 | BNCC | `GET /bncc/anos` | Público | Lista anos escolares e faixas etárias |
 | Recursos | `GET /recursos` | Público | Catálogo de REDs aprovados (`habilidade`, `disciplina`, `ano`, `midia`) |
+| Recursos | `GET /recursos/meus` | Bearer JWT | Lista recursos submetidos pelo usuário logado |
+| Recursos | `GET /recursos/:id` | Público / Bearer | Detalhe público (se aprovado) ou completo (autor/curador/moderador/admin) |
+| Recursos | `POST /recursos` | Bearer JWT | Submete novo RED (`LINK` ou `ARQUIVO`), licença e habilidades BNCC (`US02`) |
+| Recursos | `PATCH /recursos/:id` | Bearer (autor/`ADMIN`) | Atualiza metadados, material ou habilidades do recurso |
+| Recursos | `DELETE /recursos/:id` | Bearer (autor/`ADMIN`) | Exclui recurso |
+| Licenças | `GET /licencas` | Público | Lista licenças Creative Commons disponíveis |
+| Curadoria | `GET /curadoria/pendencias` | Bearer (`CURADOR`/`ADMIN`) | Fila de recursos pendentes (`US06`) |
+| Curadoria | `POST /curadoria/recursos/:id/decisoes` | Bearer (`CURADOR`/`ADMIN`) | Aprova com selo, solicita ajustes ou rejeita (`US07`, `US08`) |
+| Moderação | `GET /moderacao/recursos` | Bearer (`MODERADOR`/`ADMIN`) | Lista recursos com filtros `pendentesVerificacao` e `bloqueados` (`US11`) |
+| Moderação | `PATCH /moderacao/recursos/:id/verificacao` | Bearer (`MODERADOR`/`ADMIN`) | Libera ou reprova anexo (`ARQUIVO`) |
+| Moderação | `POST /moderacao/recursos/:id/ocorrencias` | Bearer (`MODERADOR`/`ADMIN`) | Registra ocorrência e bloqueia/desbloqueia recurso |
 
-> **Nota de evolução:** esta coleção cobre todos os endpoints já existentes no backend nesta etapa do Marco 2. Conforme novas rotas forem adicionadas (`POST /recursos`, `GET /recursos/:id`, curadoria e moderação), elas devem ser incorporadas ao mesmo arquivo.
+> **Nota de evolução:** esta coleção cobre todos os endpoints do núcleo do Marco 2 (saúde, autenticação, usuários, BNCC, licenças, CRUD de recursos, curadoria e moderação).
