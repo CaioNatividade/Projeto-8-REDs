@@ -36,6 +36,7 @@ it('oferece nova tentativa se não conseguir confirmar a sessão', async () => {
     http.get(`${API}/auth/me`, () =>
       falhar ? HttpResponse.error() : HttpResponse.json(admin),
     ),
+    http.get(`${API}/recursos/meus`, () => HttpResponse.json([])),
   );
   salvarToken('abc');
   const { usuario } = abrir('/perfil');

@@ -19,6 +19,14 @@
       "key": "usuarioId",
       "value": "",
       "type": "string"
+    },
+    {
+      "key": "recursoId",
+      "value": ""
+    },
+    {
+      "key": "licencaId",
+      "value": ""
     }
   ],
   "item": [
@@ -686,6 +694,309 @@
               ]
             },
             "description": "Combina filtros de disciplina, ano escolar e tipo de mídia (VIDEO, JOGO, PDF ou PODCAST)."
+          },
+          "response": []
+        },
+        {
+          "name": "Listar meus recursos (autenticado)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/recursos/meus",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "recursos",
+                "meus"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Detalhe do recurso por ID (US04)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/recursos/{{recursoId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "recursos",
+                "{{recursoId}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Submeter novo recurso - LINK (US02)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const data = pm.response.json();",
+                  "if (data?.id) pm.environment.set(\"recursoId\", data.id);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"titulo\": \"Sequência Didática: Ciclo da Água\",\n  \"descricao\": \"Atividade interativa alinhada à BNCC para trabalhar os estados físicos da água.\",\n  \"tipoMidia\": \"JOGO\",\n  \"licencaId\": \"{{licencaId}}\",\n  \"origem\": \"LINK\",\n  \"urlExterna\": \"https://exemplo.edu.br/ciclo-da-agua\",\n  \"habilidadeCodigos\": [\n    \"EF06CI05\"\n  ]\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/recursos",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "recursos"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Atualizar recurso",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"titulo\": \"Sequência Didática: Ciclo da Água (Revisado)\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/recursos/{{recursoId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "recursos",
+                "{{recursoId}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Excluir recurso",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/recursos/{{recursoId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "recursos",
+                "{{recursoId}}"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Licenças",
+      "description": "Listagem de licenças abertas disponíveis para submissão (US02).",
+      "item": [
+        {
+          "name": "Listar licenças",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const lista = pm.response.json();",
+                  "if (Array.isArray(lista) && lista[0]?.id) {",
+                  "  pm.environment.set(\"licencaId\", lista[0].id);",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/licencas",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "licencas"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Curadoria Pedagógica",
+      "description": "Endpoints restritos a CURADOR e ADMIN para análise e aprovação com selo (US06, US07, US08).",
+      "item": [
+        {
+          "name": "Listar pendências de curadoria (US06)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/curadoria/pendencias",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "curadoria",
+                "pendencias"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Registrar decisão - APROVAR com selo (US07)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"resultado\": \"APROVADO\",\n  \"justificativa\": \"Excelente alinhamento com a habilidade da BNCC.\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/curadoria/recursos/{{recursoId}}/decisoes",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "curadoria",
+                "recursos",
+                "{{recursoId}}",
+                "decisoes"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Moderação Técnica",
+      "description": "Endpoints restritos a MODERADOR e ADMIN para verificação de anexos e ocorrências (US11).",
+      "item": [
+        {
+          "name": "Listar recursos para moderação (US11)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/moderacao/recursos",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "moderacao",
+                "recursos"
+              ],
+              "query": [
+                {
+                  "key": "pendentesVerificacao",
+                  "value": "true",
+                  "disabled": true
+                },
+                {
+                  "key": "bloqueados",
+                  "value": "true",
+                  "disabled": true
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Verificar anexo (ARQUIVO)",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"LIBERADO\",\n  \"detalhes\": \"Arquivo PDF conferido e livre de erros.\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/moderacao/recursos/{{recursoId}}/verificacao",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "moderacao",
+                "recursos",
+                "{{recursoId}}",
+                "verificacao"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Registrar ocorrência / bloquear recurso",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"tipo\": \"LINK_QUEBRADO\",\n  \"acao\": \"BLOQUEAR_RECURSO\",\n  \"detalhes\": \"Link externo retornando erro 404.\",\n  \"bloqueadoModeracao\": true\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/moderacao/recursos/{{recursoId}}/ocorrencias",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "moderacao",
+                "recursos",
+                "{{recursoId}}",
+                "ocorrencias"
+              ]
+            }
           },
           "response": []
         }

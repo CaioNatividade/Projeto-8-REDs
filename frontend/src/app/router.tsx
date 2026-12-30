@@ -5,7 +5,6 @@ import { RotaVisitante } from './guards/RotaVisitante';
 import { LayoutAplicacao } from './layouts/LayoutAplicacao';
 import { LayoutAutenticacao } from './layouts/LayoutAutenticacao';
 import { CatalogoPage } from '@/pages/catalogo/CatalogoPage';
-import { EmConstrucaoPage } from '@/pages/EmConstrucaoPage';
 import { ErroPage } from '@/pages/ErroPage';
 import { NaoEncontradaPage } from '@/pages/NaoEncontradaPage';
 
@@ -44,40 +43,60 @@ export const rotas: RouteObject[] = [
           { index: true, element: <CatalogoPage /> },
           {
             path: 'recursos/:id',
-            element: <EmConstrucaoPage titulo="Detalhe do recurso" />,
+            lazy: async () => ({
+              Component: (await import('@/pages/recursos/DetalheRecursoPage'))
+                .DetalheRecursoPage,
+            }),
           },
           {
             element: <RotaProtegida />,
             children: [
               {
                 path: 'enviar',
-                element: <EmConstrucaoPage titulo="Enviar RED" />,
+                lazy: async () => ({
+                  Component: (
+                    await import('@/pages/recursos/EnviarRecursoPage')
+                  ).EnviarRecursoPage,
+                }),
               },
               {
                 path: 'perfil',
-                element: <EmConstrucaoPage titulo="Meu perfil" />,
+                lazy: async () => ({
+                  Component: (await import('@/pages/perfil/PerfilPage'))
+                    .PerfilPage,
+                }),
               },
             ],
           },
           {
-            element: <RotaProtegida perfis={['CURADOR']} />,
+            element: <RotaProtegida perfis={['CURADOR', 'ADMIN']} />,
             children: [
               {
                 path: 'curadoria',
-                element: <EmConstrucaoPage titulo="Curadoria" />,
+                lazy: async () => ({
+                  Component: (await import('@/pages/curadoria/CuradoriaPage'))
+                    .CuradoriaPage,
+                }),
               },
               {
                 path: 'curadoria/:id',
-                element: <EmConstrucaoPage titulo="Análise do recurso" />,
+                lazy: async () => ({
+                  Component: (
+                    await import('@/pages/curadoria/AnaliseCuradoriaPage')
+                  ).AnaliseCuradoriaPage,
+                }),
               },
             ],
           },
           {
-            element: <RotaProtegida perfis={['MODERADOR']} />,
+            element: <RotaProtegida perfis={['MODERADOR', 'ADMIN']} />,
             children: [
               {
                 path: 'moderacao',
-                element: <EmConstrucaoPage titulo="Moderação" />,
+                lazy: async () => ({
+                  Component: (await import('@/pages/moderacao/ModeracaoPage'))
+                    .ModeracaoPage,
+                }),
               },
             ],
           },

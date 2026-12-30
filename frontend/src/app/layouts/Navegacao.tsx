@@ -31,13 +31,13 @@ const ITENS: ItemNavegacao[] = [
     para: '/curadoria',
     rotulo: 'Curadoria',
     icone: ClipboardCheckIcon,
-    perfis: ['CURADOR'],
+    perfis: ['CURADOR', 'ADMIN'],
   },
   {
     para: '/moderacao',
     rotulo: 'Moderação',
     icone: ShieldAlertIcon,
-    perfis: ['MODERADOR'],
+    perfis: ['MODERADOR', 'ADMIN'],
   },
   {
     para: '/admin/usuarios',
